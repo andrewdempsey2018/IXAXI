@@ -1,0 +1,389 @@
+; --------------------------------------------------
+; load_gameplay_level.asm
+;
+; Prepares a gameplay level for play
+;
+; Inputs:
+; - 'scene_number' this is the scene that will be loaded
+; 
+; Clobbers: A,X,Y
+;
+; Outputs: gameplay level data addresses
+; will be loaded into the appropriate pointers
+;
+; Notes:
+;
+; --------------------------------------------------
+
+.segment "FIXED_CODE1"
+
+.import stage1_metatiles_top_table
+.import stage1_metatiles_bottom_table
+.import stage1_sequence_hi_table
+.import stage1_sequence_lo_table
+.import stage1_attribs_sequence_hi_table
+.import stage1_attribs_sequence_lo_table
+.import stage1_palette_table
+
+.import stage2_metatiles_top_table
+.import stage2_metatiles_bottom_table
+.import stage2_sequence_hi_table
+.import stage2_sequence_lo_table
+.import stage2_attribs_sequence_hi_table
+.import stage2_attribs_sequence_lo_table
+.import stage2_palette_table
+
+.import stage3_metatiles_top_table
+.import stage3_metatiles_bottom_table
+.import stage3_sequence_hi_table
+.import stage3_sequence_lo_table
+.import stage3_attribs_sequence_hi_table
+.import stage3_attribs_sequence_lo_table
+.import stage3_palette_table
+
+load_gameplay_level:
+; --------------------------------------------------
+; Disable NMI/rendering
+; --------------------------------------------------
+  ldx #$00
+  stx PPUCTRL
+  stx PPUMASK
+
+; --------------------------------------------------
+; Reset memory
+; --------------------------------------------------
+  lda #0
+  sta PPUSCROLL
+  sta PPUSCROLL
+  sta scroll_y
+  sta scroll_x
+  sta do_scroll
+  sta do_irq
+  sta sequence_index
+  sta row_number
+  sta do_prep_bottom_row
+  sta do_prep_top_row
+  sta do_prep_attrib
+  sta do_inc_sequence
+  jsr clear_nametable
+; --------------------------------------------------
+
+  lda scene_number
+
+  cmp #LEVEL_1_SCENE
+  bne :+
+  jmp level_1_scene
+:
+  cmp #LEVEL_2_SCENE
+  bne :+
+  jmp level_2_scene
+:
+  cmp #LEVEL_3_SCENE
+  bne :+
+  jmp level_3_scene
+:
+
+level_1_scene:
+; prg rom switch
+  lda #%00000110
+  sta MMC3_BANK_SELECT
+  lda #0
+  sta MMC3_BANK_DATA
+  
+; load palette
+  ldx PPUSTATUS
+  ldx #$3F
+  stx PPUADDR
+  ldx #$00
+  stx PPUADDR
+
+  ldx #$00
+load_level1_palette:
+  lda stage1_palette_table,x
+  sta PPUDATA
+  inx
+  cpx #$20
+  bne load_level1_palette
+
+; CHR rom switch
+  lda #%00000000
+  sta MMC3_BANK_SELECT
+  lda #8
+  sta MMC3_BANK_DATA
+  
+  lda #%00000001
+  sta MMC3_BANK_SELECT
+  lda #10
+  sta MMC3_BANK_DATA
+
+  lda #%00000010
+  sta MMC3_BANK_SELECT
+  lda #12
+  sta MMC3_BANK_DATA
+
+  lda #%00000011
+  sta MMC3_BANK_SELECT
+  lda #13
+  sta MMC3_BANK_DATA
+
+  lda #%00000100
+  sta MMC3_BANK_SELECT
+  lda #14
+  sta MMC3_BANK_DATA
+
+  lda #%00000101
+  sta MMC3_BANK_SELECT
+  lda #15
+  sta MMC3_BANK_DATA
+
+; init pointers
+  lda #<stage1_metatiles_top_table
+  sta metatile_top_ptr_lo
+  lda #>stage1_metatiles_top_table
+  sta metatile_top_ptr_hi
+
+  lda #<stage1_metatiles_bottom_table
+  sta metatile_bottom_ptr_lo
+  lda #>stage1_metatiles_bottom_table
+  sta metatile_bottom_ptr_hi
+
+  lda #<stage1_sequence_lo_table
+  sta screens_sequence_lo_ptr
+  lda #>stage1_sequence_lo_table
+  sta screens_sequence_lo_ptr + 1
+
+  lda #<stage1_sequence_hi_table
+  sta screens_sequence_hi_ptr
+  lda #>stage1_sequence_hi_table
+  sta screens_sequence_hi_ptr + 1
+
+  lda #<stage1_attribs_sequence_lo_table
+  sta attribs_sequence_lo_ptr
+  lda #>stage1_attribs_sequence_lo_table
+  sta attribs_sequence_lo_ptr + 1
+
+  lda #<stage1_attribs_sequence_hi_table
+  sta attribs_sequence_hi_ptr
+  lda #>stage1_attribs_sequence_hi_table
+  sta attribs_sequence_hi_ptr + 1
+
+; set scenes initial scroll speed
+  lda #SCROLL_SPEED_2
+  sta scroll_speed
+  jsr reset_scroll
+
+  jmp prepare_for_scrolling
+
+level_2_scene:
+; prg rom switch
+  lda #%00000111
+  sta MMC3_BANK_SELECT
+  lda #1
+  sta MMC3_BANK_DATA
+
+; load palette
+  ldx PPUSTATUS
+  ldx #$3F
+  stx PPUADDR
+  ldx #$00
+  stx PPUADDR
+
+  ldx #$00
+load_level2_palette:
+  lda stage2_palette_table,x
+  sta PPUDATA
+  inx
+  cpx #$20
+  bne load_level2_palette
+
+; CHR rom switch
+  lda #%00000000
+  sta MMC3_BANK_SELECT
+  lda #16
+  sta MMC3_BANK_DATA
+  
+  lda #%00000001
+  sta MMC3_BANK_SELECT
+  lda #18
+  sta MMC3_BANK_DATA
+
+  lda #%00000010
+  sta MMC3_BANK_SELECT
+  lda #20
+  sta MMC3_BANK_DATA
+
+  lda #%00000011
+  sta MMC3_BANK_SELECT
+  lda #21
+  sta MMC3_BANK_DATA
+
+  lda #%00000100
+  sta MMC3_BANK_SELECT
+  lda #22
+  sta MMC3_BANK_DATA
+
+  lda #%00000101
+  sta MMC3_BANK_SELECT
+  lda #23
+  sta MMC3_BANK_DATA
+
+; init pointers
+  lda #<stage2_metatiles_top_table
+  sta metatile_top_ptr_lo
+  lda #>stage2_metatiles_top_table
+  sta metatile_top_ptr_hi
+
+  lda #<stage2_metatiles_bottom_table
+  sta metatile_bottom_ptr_lo
+  lda #>stage2_metatiles_bottom_table
+  sta metatile_bottom_ptr_hi
+
+  lda #<stage2_sequence_lo_table
+  sta screens_sequence_lo_ptr
+  lda #>stage2_sequence_lo_table
+  sta screens_sequence_lo_ptr + 1
+
+  lda #<stage2_sequence_hi_table
+  sta screens_sequence_hi_ptr
+  lda #>stage2_sequence_hi_table
+  sta screens_sequence_hi_ptr + 1
+
+  lda #<stage2_attribs_sequence_lo_table
+  sta attribs_sequence_lo_ptr
+  lda #>stage2_attribs_sequence_lo_table
+  sta attribs_sequence_lo_ptr + 1
+
+  lda #<stage2_attribs_sequence_hi_table
+  sta attribs_sequence_hi_ptr
+  lda #>stage2_attribs_sequence_hi_table
+  sta attribs_sequence_hi_ptr + 1
+
+; set scenes initial scroll speed
+  lda #SCROLL_SPEED_1
+  sta scroll_speed
+  jsr reset_scroll
+
+  jmp prepare_for_scrolling
+
+level_3_scene:
+; prg rom switch
+  lda #%00000110
+  sta MMC3_BANK_SELECT
+  lda #2
+  sta MMC3_BANK_DATA
+
+; load palette
+  ldx PPUSTATUS
+  ldx #$3F
+  stx PPUADDR
+  ldx #$00
+  stx PPUADDR
+
+  ldx #$00
+load_level3_palette:
+  lda stage3_palette_table,x
+  sta PPUDATA
+  inx
+  cpx #$20
+  bne load_level3_palette
+
+; CHR rom switch
+  lda #%00000000
+  sta MMC3_BANK_SELECT
+  lda #24
+  sta MMC3_BANK_DATA
+  
+  lda #%00000001
+  sta MMC3_BANK_SELECT
+  lda #26
+  sta MMC3_BANK_DATA
+
+  lda #%00000010
+  sta MMC3_BANK_SELECT
+  lda #28
+  sta MMC3_BANK_DATA
+
+  lda #%00000011
+  sta MMC3_BANK_SELECT
+  lda #29
+  sta MMC3_BANK_DATA
+
+  lda #%00000100
+  sta MMC3_BANK_SELECT
+  lda #30
+  sta MMC3_BANK_DATA
+
+  lda #%00000101
+  sta MMC3_BANK_SELECT
+  lda #31
+  sta MMC3_BANK_DATA
+
+; init pointers
+  lda #<stage3_metatiles_top_table
+  sta metatile_top_ptr_lo
+  lda #>stage3_metatiles_top_table
+  sta metatile_top_ptr_hi
+
+  lda #<stage3_metatiles_bottom_table
+  sta metatile_bottom_ptr_lo
+  lda #>stage3_metatiles_bottom_table
+  sta metatile_bottom_ptr_hi
+
+  lda #<stage3_sequence_lo_table
+  sta screens_sequence_lo_ptr
+  lda #>stage3_sequence_lo_table
+  sta screens_sequence_lo_ptr + 1
+
+  lda #<stage3_sequence_hi_table
+  sta screens_sequence_hi_ptr
+  lda #>stage3_sequence_hi_table
+  sta screens_sequence_hi_ptr + 1
+
+  lda #<stage3_attribs_sequence_lo_table
+  sta attribs_sequence_lo_ptr
+  lda #>stage3_attribs_sequence_lo_table
+  sta attribs_sequence_lo_ptr + 1
+
+  lda #<stage3_attribs_sequence_hi_table
+  sta attribs_sequence_hi_ptr
+  lda #>stage3_attribs_sequence_hi_table
+  sta attribs_sequence_hi_ptr + 1
+
+; set scenes initial scroll speed
+  lda #SCROLL_SPEED_2
+  sta scroll_speed
+  jsr reset_scroll
+
+  jmp prepare_for_scrolling
+
+prepare_for_scrolling:
+  ldy #$00
+  lda (screens_sequence_lo_ptr),y
+  sta tile_ptr_lo
+  lda (screens_sequence_hi_ptr),y
+  sta tile_ptr_hi
+
+  lda (attribs_sequence_lo_ptr),y
+  sta attrib_ptr_lo
+  lda (attribs_sequence_hi_ptr),y
+  sta attrib_ptr_hi
+
+  jsr prepare_bottom_row
+  jsr prepare_top_row
+  
+  jsr prepare_attributes
+
+; start scrolling
+  lda #$01
+  sta do_scroll
+  sta do_irq
+
+; --------------------------------------------------
+; Turn on rendering
+; --------------------------------------------------
+  lda #%00011110 
+  sta PPUMASK
+  lda #%10001000
+  sta PPUCTRL
+
+  rts
