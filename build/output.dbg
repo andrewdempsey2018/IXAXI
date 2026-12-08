@@ -1,6 +1,6 @@
 version	major=2,minor=0
 info	csym=0,file=26,lib=0,line=1503,mod=4,scope=5,seg=17,span=1311,sym=211,type=9
-file	id=0,name="src/main.asm",size=8802,mtime=0x6B17B93B,mod=0
+file	id=0,name="src/main.asm",size=8803,mtime=0x6B1865AC,mod=0
 file	id=1,name="src/../data/statusbar_data.asm",size=4709,mtime=0x6AF0169E,mod=0
 file	id=2,name="src/header.asm",size=571,mtime=0x6AFD4C28,mod=0
 file	id=3,name="src/macros.asm",size=218,mtime=0x6B02E386,mod=0
@@ -20,7 +20,7 @@ file	id=16,name="src/prepare_attributes.asm",size=292,mtime=0x6AFD4C28,mod=0
 file	id=17,name="src/draw_attributes.asm",size=338,mtime=0x6B1656C4,mod=0
 file	id=18,name="src/clear_nametable.asm",size=858,mtime=0x6B0DAE1C,mod=0
 file	id=19,name="src/../chr/gfx_other.chr",size=8192,mtime=0x6ADE273C,mod=0
-file	id=20,name="src/../chr/gfx_lev1.chr",size=8192,mtime=0x6ADE2B52,mod=0
+file	id=20,name="src/../chr/gfx_beach.chr",size=8192,mtime=0x6B0DDAA8,mod=0
 file	id=21,name="src/../chr/gfx_lev2.chr",size=8192,mtime=0x6ADE2B62,mod=0
 file	id=22,name="src/../chr/gfx_lev3.chr",size=8192,mtime=0x6ADE2B74,mod=0
 file	id=23,name="./data/stage1_data.asm",size=4746,mtime=0x6B0DE1B6,mod=1
