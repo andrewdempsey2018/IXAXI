@@ -366,6 +366,7 @@ sleep:
   .incbin "../chr/gfx_beach.chr" ; CHR banks 8,10,12,13,14,15
   .incbin "../chr/gfx_lev2.chr" ; CHR banks 16,18,20,21,22,23
   .incbin "../chr/gfx_lev3.chr" ; CHR banks 24,26,28,29,30,31
+  .incbin "../chr/gfx_title.chr" ; CHR banks 32,34,36,37,38,39
 
 ;.segment "CODE0"
 ;.segment "CODE1"

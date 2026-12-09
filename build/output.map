@@ -8,7 +8,7 @@ main.o:
     HEADER            Offs=000000  Size=000010  Align=00001  Fill=0000
     FIXED_CODE0       Offs=000000  Size=0000DB  Align=00001  Fill=0000
     VECTORS           Offs=000000  Size=000006  Align=00001  Fill=0000
-    CHR_ROM           Offs=000000  Size=008000  Align=00001  Fill=0000
+    CHR_ROM           Offs=000000  Size=00A000  Align=00001  Fill=0000
 stage1_data.o:
     CODE0             Offs=000000  Size=001338  Align=00001  Fill=0000
 stage2_data.o:
@@ -21,7 +21,7 @@ Segment list:
 -------------
 Name                   Start     End    Size  Align
 ----------------------------------------------------
-CHR_ROM               000000  007FFF  008000  00001
+CHR_ROM               000000  009FFF  00A000  00001
 HEADER                000000  00000F  000010  00001
 ZEROPAGE              000000  000023  000024  00001
 BSS                   000300  000347  000048  00001

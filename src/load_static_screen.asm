@@ -104,35 +104,35 @@ load_title_screen_palette:
   cpx #$20
   bne load_title_screen_palette
 
-; CHR rom switch
+; CHR rom switch ; CHR banks 32,34,36,37,38,39
   lda #%00000000
   sta MMC3_BANK_SELECT
-  lda #8
+  lda #32
   sta MMC3_BANK_DATA
   
   lda #%00000001
   sta MMC3_BANK_SELECT
-  lda #10
+  lda #34
   sta MMC3_BANK_DATA
 
   lda #%00000010
   sta MMC3_BANK_SELECT
-  lda #12
+  lda #36
   sta MMC3_BANK_DATA
 
   lda #%00000011
   sta MMC3_BANK_SELECT
-  lda #13
+  lda #37
   sta MMC3_BANK_DATA
 
   lda #%00000100
   sta MMC3_BANK_SELECT
-  lda #14
+  lda #38
   sta MMC3_BANK_DATA
 
   lda #%00000101
   sta MMC3_BANK_SELECT
-  lda #15
+  lda #39
   sta MMC3_BANK_DATA
 
 ; init pointers
