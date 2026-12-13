@@ -20,29 +20,13 @@ sattribs_address_lo_table:
 
 .segment "FIXED_CODE1"
 
-.import stage1_metatiles_top_table
-.import stage1_metatiles_bottom_table
-.import stage1_sequence_hi_table
-.import stage1_sequence_lo_table
-.import stage1_attribs_sequence_hi_table
-.import stage1_attribs_sequence_lo_table
-.import stage1_palette_table
-
-.import stage2_metatiles_top_table
-.import stage2_metatiles_bottom_table
-.import stage2_sequence_hi_table
-.import stage2_sequence_lo_table
-.import stage2_attribs_sequence_hi_table
-.import stage2_attribs_sequence_lo_table
-.import stage2_palette_table
-
-.import stage3_metatiles_top_table
-.import stage3_metatiles_bottom_table
-.import stage3_sequence_hi_table
-.import stage3_sequence_lo_table
-.import stage3_attribs_sequence_hi_table
-.import stage3_attribs_sequence_lo_table
-.import stage3_palette_table
+.import title_metatiles_top_table
+.import title_metatiles_bottom_table
+.import title_sequence_hi_table
+.import title_sequence_lo_table
+.import title_attribs_sequence_hi_table
+.import title_attribs_sequence_lo_table
+.import title_palette_table
 
 load_static_screen:
 ; --------------------------------------------------
@@ -84,9 +68,9 @@ load_static_screen:
 
 title_screen_scene:
 ; prg rom switch
-  lda #%00000110
+  lda #%00000111
   sta MMC3_BANK_SELECT
-  lda #0
+  lda #3
   sta MMC3_BANK_DATA
   
 ; load palette
@@ -98,7 +82,7 @@ title_screen_scene:
 
   ldx #$00
 load_title_screen_palette:
-  lda stage1_palette_table,x
+  lda title_palette_table,x
   sta PPUDATA
   inx
   cpx #$20
@@ -136,34 +120,34 @@ load_title_screen_palette:
   sta MMC3_BANK_DATA
 
 ; init pointers
-  lda #<stage1_metatiles_top_table
+  lda #<title_metatiles_top_table
   sta metatile_top_ptr_lo
-  lda #>stage1_metatiles_top_table
+  lda #>title_metatiles_top_table
   sta metatile_top_ptr_hi
 
-  lda #<stage1_metatiles_bottom_table
+  lda #<title_metatiles_bottom_table
   sta metatile_bottom_ptr_lo
-  lda #>stage1_metatiles_bottom_table
+  lda #>title_metatiles_bottom_table
   sta metatile_bottom_ptr_hi
 
-  lda #<stage1_sequence_lo_table
+  lda #<title_sequence_lo_table
   sta screens_sequence_lo_ptr
-  lda #>stage1_sequence_lo_table
+  lda #>title_sequence_lo_table
   sta screens_sequence_lo_ptr + 1
 
-  lda #<stage1_sequence_hi_table
+  lda #<title_sequence_hi_table
   sta screens_sequence_hi_ptr
-  lda #>stage1_sequence_hi_table
+  lda #>title_sequence_hi_table
   sta screens_sequence_hi_ptr + 1
 
-  lda #<stage1_attribs_sequence_lo_table
+  lda #<title_attribs_sequence_lo_table
   sta attribs_sequence_lo_ptr
-  lda #>stage1_attribs_sequence_lo_table
+  lda #>title_attribs_sequence_lo_table
   sta attribs_sequence_lo_ptr + 1
 
-  lda #<stage1_attribs_sequence_hi_table
+  lda #<title_attribs_sequence_hi_table
   sta attribs_sequence_hi_ptr
-  lda #>stage1_attribs_sequence_hi_table
+  lda #>title_attribs_sequence_hi_table
   sta attribs_sequence_hi_ptr + 1
 
   jmp prepare_for_rendering

@@ -15,6 +15,8 @@ stage2_data.o:
     CODE1             Offs=000000  Size=000180  Align=00001  Fill=0000
 stage3_data.o:
     CODE2             Offs=000000  Size=0005A8  Align=00001  Fill=0000
+title_data.o:
+    CODE3             Offs=000000  Size=000258  Align=00001  Fill=0000
 
 
 Segment list:
@@ -28,6 +30,7 @@ BSS                   000300  000347  000048  00001
 CODE0                 008000  009383  001384  00001
 CODE2                 008000  0085A7  0005A8  00001
 CODE1                 00A000  00A17F  000180  00001
+CODE3                 00A000  00A257  000258  00001
 FIXED_CODE0           00C000  00C0DA  0000DB  00001
 FIXED_CODE1           00E000  00E71C  00071D  00001
 RODATA                00E800  00EC7F  000480  00001
@@ -46,22 +49,30 @@ stage2_sequence_hi_table  00A14C RLA    stage2_sequence_lo_table  00A151 RLA
 stage3_attribs_sequence_hi_table 008528 RLA    stage3_attribs_sequence_lo_table 008558 RLA    
 stage3_metatiles_bottom_table 008004 RLA    stage3_metatiles_top_table 008000 RLA    
 stage3_palette_table      008588 RLA    stage3_sequence_hi_table  0084C8 RLA    
-stage3_sequence_lo_table  0084F8 RLA    
+stage3_sequence_lo_table  0084F8 RLA    title_attribs_sequence_hi_table 00A236 RLA    
+title_attribs_sequence_lo_table 00A237 RLA    title_metatiles_bottom_table 00A082 RLA    
+title_metatiles_top_table 00A000 RLA    title_palette_table       00A238 RLA    
+title_sequence_hi_table   00A234 RLA    title_sequence_lo_table   00A235 RLA    
+
 
 
 Exports list by value:
 ----------------------
-stage1_metatiles_top_table 008000 RLA    stage3_metatiles_top_table 008000 RLA    
+stage3_metatiles_top_table 008000 RLA    stage1_metatiles_top_table 008000 RLA    
 stage3_metatiles_bottom_table 008004 RLA    stage1_metatiles_bottom_table 008082 RLA    
 stage3_sequence_hi_table  0084C8 RLA    stage3_sequence_lo_table  0084F8 RLA    
 stage3_attribs_sequence_hi_table 008528 RLA    stage3_attribs_sequence_lo_table 008558 RLA    
 stage3_palette_table      008588 RLA    stage1_sequence_hi_table  0092D4 RLA    
 stage1_sequence_lo_table  0092F8 RLA    stage1_attribs_sequence_hi_table 00931C RLA    
 stage1_attribs_sequence_lo_table 009340 RLA    stage1_palette_table      009364 RLA    
-stage2_metatiles_top_table 00A000 RLA    stage2_metatiles_bottom_table 00A00E RLA    
+stage2_metatiles_top_table 00A000 RLA    title_metatiles_top_table 00A000 RLA    
+stage2_metatiles_bottom_table 00A00E RLA    title_metatiles_bottom_table 00A082 RLA    
 stage2_sequence_hi_table  00A14C RLA    stage2_sequence_lo_table  00A151 RLA    
 stage2_attribs_sequence_hi_table 00A156 RLA    stage2_attribs_sequence_lo_table 00A15B RLA    
-stage2_palette_table      00A160 RLA    
+stage2_palette_table      00A160 RLA    title_sequence_hi_table   00A234 RLA    
+title_sequence_lo_table   00A235 RLA    title_attribs_sequence_hi_table 00A236 RLA    
+title_attribs_sequence_lo_table 00A237 RLA    title_palette_table       00A238 RLA    
+
 
 
 Imports list:
@@ -108,4 +119,18 @@ stage3_sequence_hi_table (stage3_data.o):
     main.o                    src/load_gameplay_level.asm:38
 stage3_sequence_lo_table (stage3_data.o):
     main.o                    src/load_gameplay_level.asm:39
+title_attribs_sequence_hi_table (title_data.o):
+    main.o                    src/load_static_screen.asm:27
+title_attribs_sequence_lo_table (title_data.o):
+    main.o                    src/load_static_screen.asm:28
+title_metatiles_bottom_table (title_data.o):
+    main.o                    src/load_static_screen.asm:24
+title_metatiles_top_table (title_data.o):
+    main.o                    src/load_static_screen.asm:23
+title_palette_table (title_data.o):
+    main.o                    src/load_static_screen.asm:29
+title_sequence_hi_table (title_data.o):
+    main.o                    src/load_static_screen.asm:25
+title_sequence_lo_table (title_data.o):
+    main.o                    src/load_static_screen.asm:26
 
