@@ -9,6 +9,7 @@ LEVEL_3_SCENE = 3
 STATIC_SCREEN_SCENE = 4
 
 .segment "ZEROPAGE"
+timer: .res 1
 sleeping: .res 1
 scroll_x: .res 1
 scroll_y: .res 1
@@ -110,6 +111,7 @@ attribs_address_lo_table:
 .include "prepare_attributes.asm"
 .include "draw_attributes.asm"
 .include "clear_nametable.asm"
+.include "player.asm"
 
 main:
 ; --------------------------------------------------
@@ -142,6 +144,7 @@ load_palette:
 
   lda #$00
 
+  sta timer
   sta sleeping
   sta buttons_held
   sta buttons_pressed
@@ -183,6 +186,11 @@ load_palette:
   sta zp_scratch_01
   sta zp_scratch_02
   sta zp_scratch_02 + 1
+
+  lda #120
+  sta player_x
+  lda #206
+  sta player_y
 
 ; --------------------------------------------------
 ; Load status bar into nametable 01 ($2400)
@@ -263,11 +271,13 @@ main_loop:
   lda #$01
   sta scene_number
   jsr load_gameplay_level
-  jmp finished_updating_scene
+  jmp finished_updating_scene ;im jumping to row update code now, should I not be??
 
 @level_1_scene:
   lda buttons_pressed
   and #BTN_START
+  jsr move_player
+  jsr draw_player
   beq finished_updating_scene
   lda #$02
   sta scene_number
@@ -277,6 +287,8 @@ main_loop:
 @level_2_scene:
   lda buttons_pressed
   and #BTN_START
+  jsr move_player
+  jsr draw_player
   beq finished_updating_scene
   lda #$03
   sta scene_number
@@ -284,6 +296,8 @@ main_loop:
   jmp finished_updating_scene
 
 @level_3_scene:
+  jsr move_player
+  jsr draw_player
   jmp finished_updating_scene
 
 @static_screen_scene:

@@ -1,5 +1,7 @@
 .segment "CODE0"
 
+.include "stage1_boss.asm"
+
 .export stage1_metatiles_top_table
 .export stage1_metatiles_bottom_table
 .export stage1_sequence_hi_table

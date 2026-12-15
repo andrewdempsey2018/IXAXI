@@ -65,6 +65,8 @@ load_gameplay_level:
   sta do_prep_top_row
   sta do_prep_attrib
   sta do_inc_sequence
+  sta timer
+
   jsr clear_nametable
 ; --------------------------------------------------
 
@@ -168,7 +170,7 @@ load_level1_palette:
   sta attribs_sequence_hi_ptr + 1
 
 ; set scenes initial scroll speed
-  lda #SCROLL_SPEED_2
+  lda #SCROLL_SPEED_1
   sta scroll_speed
   jsr reset_scroll
 
@@ -259,7 +261,7 @@ load_level2_palette:
   sta attribs_sequence_hi_ptr + 1
 
 ; set scenes initial scroll speed
-  lda #SCROLL_SPEED_1
+  lda #SCROLL_SPEED_2
   sta scroll_speed
   jsr reset_scroll
 

@@ -52,6 +52,8 @@ load_static_screen:
   sta do_prep_top_row
   sta do_prep_attrib
   sta do_inc_sequence
+  sta timer
+  
   jsr clear_nametable
 ; --------------------------------------------------
 

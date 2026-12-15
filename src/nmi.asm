@@ -8,6 +8,12 @@ nmi:
   lda PPUSTATUS
 
 ; --------------------------------------------------
+; Timer - general purpose, used to trigger a variety 
+; of events
+; --------------------------------------------------
+  inc timer
+
+; --------------------------------------------------
 ; IRQ only tasks
 ; Code that executes when MMC3 scanline IRQ is on.
 ; --------------------------------------------------
