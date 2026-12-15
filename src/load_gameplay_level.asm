@@ -41,6 +41,14 @@
 .import stage3_attribs_sequence_lo_table
 .import stage3_palette_table
 
+.import boss1_metatiles_top_table
+.import boss1_metatiles_bottom_table
+.import boss1_sequence_hi_table
+.import boss1_sequence_lo_table
+.import boss1_attribs_sequence_hi_table
+.import boss1_attribs_sequence_lo_table
+.import boss1_palette_table
+
 load_gameplay_level:
 ; --------------------------------------------------
 ; Disable NMI/rendering
@@ -76,6 +84,10 @@ load_gameplay_level:
   bne :+
   jmp level_1_scene
 :
+  cmp #LEVEL_1_BOSS_SCENE
+  bne :+
+  jmp level_1_boss_scene
+:
   cmp #LEVEL_2_SCENE
   bne :+
   jmp level_2_scene
@@ -85,6 +97,9 @@ load_gameplay_level:
   jmp level_3_scene
 :
 
+; --------------------------------------------------
+; Level 1
+; --------------------------------------------------
 level_1_scene:
 ; prg rom switch
   lda #%00000110
@@ -176,6 +191,103 @@ load_level1_palette:
 
   jmp prepare_for_scrolling
 
+; --------------------------------------------------
+; Level 1 Boss
+; --------------------------------------------------
+level_1_boss_scene:
+; prg rom switch
+  lda #%00000110
+  sta MMC3_BANK_SELECT
+  lda #0
+  sta MMC3_BANK_DATA
+  
+; load palette
+  ldx PPUSTATUS
+  ldx #$3F
+  stx PPUADDR
+  ldx #$00
+  stx PPUADDR
+
+  ldx #$00
+load_level1_boss_palette:
+  lda stage1_palette_table,x
+  sta PPUDATA
+  inx
+  cpx #$20
+  bne load_level1_boss_palette
+
+; CHR rom switch boos1 = CHR banks 40,42,44,45,46,47
+  lda #%00000000
+  sta MMC3_BANK_SELECT
+  lda #40
+  sta MMC3_BANK_DATA
+  
+  lda #%00000001
+  sta MMC3_BANK_SELECT
+  lda #42
+  sta MMC3_BANK_DATA
+
+  lda #%00000010
+  sta MMC3_BANK_SELECT
+  lda #44
+  sta MMC3_BANK_DATA
+
+  lda #%00000011
+  sta MMC3_BANK_SELECT
+  lda #45
+  sta MMC3_BANK_DATA
+
+  lda #%00000100
+  sta MMC3_BANK_SELECT
+  lda #46
+  sta MMC3_BANK_DATA
+
+  lda #%00000101
+  sta MMC3_BANK_SELECT
+  lda #47
+  sta MMC3_BANK_DATA
+
+; init pointers
+  lda #<boss1_metatiles_top_table
+  sta metatile_top_ptr_lo
+  lda #>boss1_metatiles_top_table
+  sta metatile_top_ptr_hi
+
+  lda #<boss1_metatiles_bottom_table
+  sta metatile_bottom_ptr_lo
+  lda #>boss1_metatiles_bottom_table
+  sta metatile_bottom_ptr_hi
+
+  lda #<boss1_sequence_lo_table
+  sta screens_sequence_lo_ptr
+  lda #>boss1_sequence_lo_table
+  sta screens_sequence_lo_ptr + 1
+
+  lda #<boss1_sequence_hi_table
+  sta screens_sequence_hi_ptr
+  lda #>boss1_sequence_hi_table
+  sta screens_sequence_hi_ptr + 1
+
+  lda #<boss1_attribs_sequence_lo_table
+  sta attribs_sequence_lo_ptr
+  lda #>boss1_attribs_sequence_lo_table
+  sta attribs_sequence_lo_ptr + 1
+
+  lda #<boss1_attribs_sequence_hi_table
+  sta attribs_sequence_hi_ptr
+  lda #>boss1_attribs_sequence_hi_table
+  sta attribs_sequence_hi_ptr + 1
+
+; set scenes initial scroll speed
+  lda #SCROLL_SPEED_1
+  sta scroll_speed
+  jsr reset_scroll
+
+  jmp prepare_for_scrolling
+
+; --------------------------------------------------
+; Level 2
+; --------------------------------------------------
 level_2_scene:
 ; prg rom switch
   lda #%00000111
@@ -267,6 +379,9 @@ load_level2_palette:
 
   jmp prepare_for_scrolling
 
+; --------------------------------------------------
+; Level 3
+; --------------------------------------------------
 level_3_scene:
 ; prg rom switch
   lda #%00000110

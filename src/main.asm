@@ -4,9 +4,10 @@
 
 TITLE_SCREEN_SCENE = 0
 LEVEL_1_SCENE = 1
-LEVEL_2_SCENE = 2
-LEVEL_3_SCENE = 3
-STATIC_SCREEN_SCENE = 4
+LEVEL_1_BOSS_SCENE = 2
+LEVEL_2_SCENE = 3
+LEVEL_3_SCENE = 4
+STATIC_SCREEN_SCENE = 5
 
 .segment "ZEROPAGE"
 timer: .res 1
@@ -225,7 +226,7 @@ load_statusbar:
 ; start first level
 ; --------------------------------------------------
 
-  lda #0
+  lda #TITLE_SCREEN_SCENE
   sta scene_number
   jsr load_static_screen
 
@@ -255,6 +256,8 @@ main_loop:
   lda scene_number
   cmp #LEVEL_1_SCENE
   beq @level_1_scene
+  cmp #LEVEL_1_BOSS_SCENE
+  beq @level_1_boss_scene
   cmp #LEVEL_2_SCENE
   beq @level_2_scene
   cmp #LEVEL_3_SCENE
@@ -268,7 +271,7 @@ main_loop:
   lda buttons_pressed
   and #BTN_START
   beq finished_updating_scene
-  lda #$01
+  lda #LEVEL_1_SCENE
   sta scene_number
   jsr load_gameplay_level
   jmp finished_updating_scene ;im jumping to row update code now, should I not be??
@@ -279,7 +282,18 @@ main_loop:
   jsr move_player
   jsr draw_player
   beq finished_updating_scene
-  lda #$02
+  lda #LEVEL_1_BOSS_SCENE
+  sta scene_number
+  jsr load_gameplay_level
+  jmp finished_updating_scene
+
+@level_1_boss_scene:
+  lda buttons_pressed
+  and #BTN_START
+  jsr move_player
+  jsr draw_player
+  beq finished_updating_scene
+  lda #LEVEL_2_SCENE
   sta scene_number
   jsr load_gameplay_level
   jmp finished_updating_scene
@@ -290,7 +304,7 @@ main_loop:
   jsr move_player
   jsr draw_player
   beq finished_updating_scene
-  lda #$03
+  lda #LEVEL_3_SCENE
   sta scene_number
   jsr load_gameplay_level
   jmp finished_updating_scene
@@ -381,6 +395,7 @@ sleep:
   .incbin "../chr/gfx_station.chr" ; CHR banks 16,18,20,21,22,23
   .incbin "../chr/gfx_lev3.chr" ; CHR banks 24,26,28,29,30,31
   .incbin "../chr/gfx_title.chr" ; CHR banks 32,34,36,37,38,39
+  .incbin "../chr/gfx_boss1.chr" ; CHR banks 40,42,44,45,46,47
 
 ;.segment "CODE0"
 ;.segment "CODE1"

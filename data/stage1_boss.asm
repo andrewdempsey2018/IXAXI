@@ -1,3 +1,5 @@
+; .segment "CODE0"
+
 .export boss1_metatiles_top_table
 .export boss1_metatiles_bottom_table
 .export boss1_sequence_hi_table
