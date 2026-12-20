@@ -6,7 +6,7 @@ main.o:
     ZEROPAGE          Offs=000000  Size=000029  Align=00001  Fill=0000
     FIXED_CODE1       Offs=000000  Size=000696  Align=00001  Fill=0000
     HEADER            Offs=000000  Size=000010  Align=00001  Fill=0000
-    FIXED_CODE0       Offs=000000  Size=000316  Align=00001  Fill=0000
+    FIXED_CODE0       Offs=000000  Size=0002FE  Align=00001  Fill=0000
     VECTORS           Offs=000000  Size=000006  Align=00001  Fill=0000
     CHR_ROM           Offs=000000  Size=00C000  Align=00001  Fill=0000
 stage1_data.o:
@@ -31,7 +31,7 @@ CODE0                 008000  0095DB  0015DC  00001
 CODE2                 008000  0085A7  0005A8  00001
 CODE1                 00A000  00A17F  000180  00001
 CODE3                 00A000  00A257  000258  00001
-FIXED_CODE0           00C000  00C315  000316  00001
+FIXED_CODE0           00C000  00C2FD  0002FE  00001
 FIXED_CODE1           00E000  00E695  000696  00001
 RODATA                00E700  00EB91  000492  00001
 VECTORS               00FFFA  00FFFF  000006  00001

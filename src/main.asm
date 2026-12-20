@@ -279,34 +279,37 @@ main_loop:
 @level_1_scene:
   lda buttons_pressed
   and #BTN_START
-  jsr move_player
-  jsr draw_player
-  beq finished_updating_scene
+  beq :+
   lda #LEVEL_1_BOSS_SCENE
   sta scene_number
   jsr load_gameplay_level
+:
+  jsr move_player
+  jsr draw_player
   jmp finished_updating_scene
 
 @level_1_boss_scene:
   lda buttons_pressed
   and #BTN_START
-  jsr move_player
-  jsr draw_player
-  beq finished_updating_scene
+  beq :+
   lda #LEVEL_2_SCENE
   sta scene_number
   jsr load_gameplay_level
+:
+  jsr move_player
+  jsr draw_player
   jmp finished_updating_scene
 
 @level_2_scene:
   lda buttons_pressed
   and #BTN_START
-  jsr move_player
-  jsr draw_player
-  beq finished_updating_scene
+  beq :+
   lda #LEVEL_3_SCENE
   sta scene_number
   jsr load_gameplay_level
+:
+  jsr move_player
+  jsr draw_player
   jmp finished_updating_scene
 
 @level_3_scene:

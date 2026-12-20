@@ -23,7 +23,7 @@ player_flame_frames_data:
 ; Hold up, down, left, right to move player ship
 ; --------------------------------------------------
 .proc move_player
-  SAVE_REGISTERS
+  ;SAVE_REGISTERS
 
 ; no button pressed, player is idle
   lda #$00
@@ -56,7 +56,7 @@ check_right:
 
 done:
 
-  RESTORE_REGISTERS
+  ;RESTORE_REGISTERS
   rts
 .endproc
 
@@ -64,13 +64,13 @@ done:
 ; Draw player sprite.
 ; --------------------------------------------------
 .proc draw_player
-  SAVE_REGISTERS
+  ;SAVE_REGISTERS
 
   ldx player_frame
 
   lda player_y
   sta $0204
-  lda player_top_left, x
+  lda player_top_left,x
   sta $0205
   lda #$01
   sta $0206
@@ -79,7 +79,7 @@ done:
 
   lda player_y
   sta $0208
-  lda player_top_right, x
+  lda player_top_right,x
   sta $0209
   lda #$01
   sta $020A
@@ -92,7 +92,7 @@ done:
   clc
   adc #$08
   sta $020C
-  lda player_bottom_left, x
+  lda player_bottom_left,x
   sta $020D
   lda #$01
   sta $020E
@@ -103,7 +103,7 @@ done:
   clc
   adc #$08
   sta $0210
-  lda player_bottom_right, x
+  lda player_bottom_right,x
   sta $0211
   lda #$01
   sta $0212
@@ -131,7 +131,7 @@ draw_flame:
   clc
   adc #$10
   sta $0214
-  lda player_flame_frames_data, x
+  lda player_flame_frames_data,x
   sta $0215
   lda #$02
   sta $0216
@@ -142,6 +142,6 @@ draw_flame:
 
 dont_draw_flame:
 
-  RESTORE_REGISTERS
+  ;RESTORE_REGISTERS
   rts
 .endproc
