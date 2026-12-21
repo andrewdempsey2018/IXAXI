@@ -14,3 +14,4 @@ Nintendo Entertainment System indie game.
 ![screenshot 4](./screenshots/image4.png)
 ![screenshot 5](./screenshots/image5.png)
 ![screenshot 6](./screenshots/image6.png)
+![screenshot 7](./screenshots/image7.png)

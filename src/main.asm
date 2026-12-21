@@ -56,13 +56,23 @@ metatile_bottom_ptr_hi = metatile_bottom_ptr + 1
 ; Scratch area
 ; ensure there are no conflicts when using these
 ; --------------------------------------------------
+zp_scratch_00: .res 1
 zp_scratch_01: .res 1
 zp_scratch_02: .res 2
+zp_scratch_03: .res 1
+zp_scratch_04: .res 2
 
 ; scratch pointer aliases
 statusbar_ptr = zp_scratch_02
 statusbar_ptr_lo = zp_scratch_02
 statusbar_ptr_hi = zp_scratch_02 + 1
+zp_scratch_04_lo = zp_scratch_04
+zp_scratch_04_hi = zp_scratch_04 + 1
+
+; hack
+player_bullet_gfx: .res 1
+player_bullet_palette: .res 1
+; hack
 
 .segment "BSS"
 row_top_data: .res 32
@@ -113,6 +123,10 @@ attribs_address_lo_table:
 .include "draw_attributes.asm"
 .include "clear_nametable.asm"
 .include "player.asm"
+.include "enemies.asm"
+.include "enemy_bullets.asm"
+.include "player_bullets.asm"
+.include "gameplay_level.asm"
 
 main:
 ; --------------------------------------------------
@@ -184,9 +198,13 @@ load_palette:
 
   sta sequence_index
 
+  sta zp_scratch_00
   sta zp_scratch_01
   sta zp_scratch_02
   sta zp_scratch_02 + 1
+  sta zp_scratch_03
+  sta zp_scratch_04
+  sta zp_scratch_04 + 1
 
   lda #120
   sta player_x
@@ -284,8 +302,9 @@ main_loop:
   sta scene_number
   jsr load_gameplay_level
 :
-  jsr move_player
-  jsr draw_player
+  ;jsr move_player
+  ;jsr draw_player
+  jsr gameplay_level1
   jmp finished_updating_scene
 
 @level_1_boss_scene:
@@ -296,8 +315,8 @@ main_loop:
   sta scene_number
   jsr load_gameplay_level
 :
-  jsr move_player
-  jsr draw_player
+  ;jsr move_player
+  ;jsr draw_player
   jmp finished_updating_scene
 
 @level_2_scene:
@@ -308,13 +327,13 @@ main_loop:
   sta scene_number
   jsr load_gameplay_level
 :
-  jsr move_player
-  jsr draw_player
+  ;jsr move_player
+  ;jsr draw_player
   jmp finished_updating_scene
 
 @level_3_scene:
-  jsr move_player
-  jsr draw_player
+  ;jsr move_player
+  ;jsr draw_player
   jmp finished_updating_scene
 
 @static_screen_scene:
