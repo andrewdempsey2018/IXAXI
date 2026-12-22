@@ -211,6 +211,13 @@ load_palette:
   lda #206
   sta player_y
 
+  ; hack
+  lda #$68
+  sta player_bullet_gfx
+  lda #$01
+  sta player_bullet_palette
+  ; hack
+
 ; --------------------------------------------------
 ; Load status bar into nametable 01 ($2400)
 ; --------------------------------------------------
