@@ -86,7 +86,7 @@ enemy_frame_to_draw: .res 1
 
 loop:
   stx current_enemy
-  lda enemy_flags, x
+  lda enemy_flags,x
   and #ENEMY_ALIVE
   beq next
   jsr UpdateEnemies
@@ -107,7 +107,7 @@ next:
 ; --------------------------------------------------
 ; Dont process inactive enemies
 ; --------------------------------------------------
-  lda enemy_flags, x
+  lda enemy_flags,x
   and #ENEMY_ALIVE
   bne enemy_alive
   jmp done
@@ -116,13 +116,13 @@ enemy_alive:
 ; --------------------------------------------------
 ; Remove enemies that go off the bottom of the screen
 ; --------------------------------------------------
-  lda enemy_y_hi, x
-  cmp #240
+  lda enemy_y_hi,x
+  cmp #200 ; status bar position
   bcc enemy_on_screen
   lda #%00000000
-  sta enemy_flags, x
+  sta enemy_flags,x
   lda #$F0
-  sta enemy_y_hi, x
+  sta enemy_y_hi,x
   jsr DrawEnemies
   jmp done
 enemy_on_screen:
@@ -145,7 +145,7 @@ enemy_on_screen:
   lda timer
   and #%00001111
   bne dont_need_new_data
-  inc enemy_path_index, x
+  inc enemy_path_index,x
   lda #ENEMY_CAN_SHOOT
   sta can_shoot
 dont_need_new_data:
@@ -156,24 +156,24 @@ dont_need_new_data:
 ; Also check weather the index into the enemy data 
 ; tables needs to be reset
 ; --------------------------------------------------
-  ldy enemy_path, x
-  lda enemy_path_data_action_lo_table, y
+  ldy enemy_path,x
+  lda enemy_path_data_action_lo_table,y
   sta path_data
-  lda enemy_path_data_action_hi_table, y
+  lda enemy_path_data_action_hi_table,y
   sta path_data+1
 
-  ldy enemy_path_index, x
+  ldy enemy_path_index,x
   
 ; reset path index
-  lda (path_data), y
+  lda (path_data),y
   cmp #$80
   bne dont_reset_path_index
   lda #$00
-  sta enemy_path_index, x
+  sta enemy_path_index,x
 dont_reset_path_index:
 
 ; enemy shoots straight down
-  lda (path_data), y
+  lda (path_data),y
   cmp #$00
   beq dont_shoot
   lda can_shoot
@@ -186,7 +186,7 @@ dont_reset_path_index:
   
   txa
   pha
-  lda (path_data), y
+  lda (path_data),y
   jsr ShootEnemyBullets
   pla
   tax
@@ -196,28 +196,28 @@ dont_shoot:
 ; --------------------------------------------------
 ; Get x speed
 ; --------------------------------------------------
-  ldy enemy_path, x
-  lda enemy_path_data_x_lo_table, y
+  ldy enemy_path,x
+  lda enemy_path_data_x_lo_table,y
   sta path_data
-  lda enemy_path_data_x_hi_table, y
+  lda enemy_path_data_x_hi_table,y
   sta path_data+1
   
-  ldy enemy_path_index, x
-  lda (path_data), y
+  ldy enemy_path_index,x
+  lda (path_data),y
 
   sta enemy_x_velocity
 
 ; --------------------------------------------------
 ; Get y speed
 ; --------------------------------------------------
-  ldy enemy_path, x
-  lda enemy_path_data_y_lo_table, y
+  ldy enemy_path,x
+  lda enemy_path_data_y_lo_table,y
   sta path_data
-  lda enemy_path_data_y_hi_table, y
+  lda enemy_path_data_y_hi_table,y
   sta path_data+1
   
-  ldy enemy_path_index, x
-  lda (path_data), y
+  ldy enemy_path_index,x
+  lda (path_data),y
 
   sta enemy_y_velocity
 
@@ -230,17 +230,17 @@ dont_shoot:
 ; --------------------------------------------------
 
 ; Check if the enemy is exploding
-  lda enemy_flags, x
+  lda enemy_flags,x
   and #ENEMY_EXPLODING
   bne enemy_exploding
 
 ; Check if enemy is hit (play hit animation frame)
-  lda enemy_flags, x
+  lda enemy_flags,x
   and #ENEMY_HIT
   bne enemy_hit
 
 ; Is enemy a move down type or an animated type
-  lda enemy_type, x
+  lda enemy_type,x
   cmp #5
 
 ; Enemy type 0-4 (enemies 0-4 are the move down type that have down/left/right sprites)
@@ -253,22 +253,22 @@ dont_shoot:
 enemy_hit:
 ; multiply enemy type by 8, then add 7 to get the correct index
 ; for the enemy's 'hit' frame (these are the 8th frame for each enemy)
-  lda enemy_type, x
+  lda enemy_type,x
   asl a
   asl a
   asl a
   clc
   adc #7
   sta enemy_frame_to_draw
-  dec enemy_frame_number, x
-  lda enemy_frame_number, x
+  dec enemy_frame_number,x
+  lda enemy_frame_number,x
   cmp #0
   beq :+
   jmp done_setting_animation_frame
 :
-  lda enemy_flags, x
+  lda enemy_flags,x
   eor #ENEMY_HIT
-  sta enemy_flags, x
+  sta enemy_flags,x
   jmp done_setting_animation_frame
 
 enemy_exploding:
@@ -277,24 +277,24 @@ enemy_exploding:
   and #%00000011
   bne draw_explosion_frame
 
-  inc enemy_frame_number, x
+  inc enemy_frame_number,x
 
 ; Explosion finished?
-  lda enemy_frame_number, x
+  lda enemy_frame_number,x
   cmp #EXPLOSION_FRAME_COUNT
   bne draw_explosion_frame
 
 ; Remove enemy
   lda #$F0
-  sta enemy_y_hi, x
+  sta enemy_y_hi,x
   lda #$00
-  sta enemy_x_hi, x
+  sta enemy_x_hi,x
   lda #ENEMY_DEAD
-  sta enemy_flags, x
+  sta enemy_flags,x
 
 draw_explosion_frame:
 ; Convert explosion frame number to sprite frame
-  lda enemy_frame_number, x
+  lda enemy_frame_number,x
   clc
   adc #EXPLOSION_FRAME_OFFSET
   sta enemy_frame_to_draw
@@ -307,18 +307,18 @@ enemy_type_animated:
   and #%00000111
   bne draw_animation_frame
 
-  inc enemy_frame_number, x
-  lda enemy_frame_number, x
+  inc enemy_frame_number,x
+  lda enemy_frame_number,x
   cmp #4
   bne draw_animation_frame
   lda #$00
-  sta enemy_frame_number, x
+  sta enemy_frame_number,x
 
 draw_animation_frame:
-  ldy enemy_type, x
-  lda enemy_frame_number, x
+  ldy enemy_type,x
+  lda enemy_frame_number,x
   clc
-  adc enemy_frames_offset_table, y
+  adc enemy_frames_offset_table,y
   sta enemy_frame_to_draw
   jmp done_setting_animation_frame
 
@@ -329,7 +329,7 @@ enemy_type_move_down:
   bmi moving_left
   jmp moving_right
 moving_straight_down:
-  lda enemy_type, x
+  lda enemy_type,x
 ; Table holding frame data on these types of enemies is structured in groups of 8 bytes
   asl a
   asl a
@@ -337,7 +337,7 @@ moving_straight_down:
   sta enemy_frame_to_draw
   jmp done_setting_animation_frame
 moving_left:
-  lda enemy_type, x
+  lda enemy_type,x
   asl a
   asl a
   asl a
@@ -346,7 +346,7 @@ moving_left:
   sta enemy_frame_to_draw
   jmp done_setting_animation_frame
 moving_right:
-  lda enemy_type, x
+  lda enemy_type,x
   asl a
   asl a
   asl a
@@ -371,19 +371,19 @@ MoveRight:
 
 FullPixelRight:
   clc
-  lda enemy_x_hi, x
+  lda enemy_x_hi,x
   adc enemy_x_velocity
-  sta enemy_x_hi, x
+  sta enemy_x_hi,x
   jmp FinishedSettingXPositions
 SubPixelRight:
   clc
-  lda enemy_x_lo, x
+  lda enemy_x_lo,x
   adc enemy_x_velocity
-  sta enemy_x_lo, x
+  sta enemy_x_lo,x
 
-  lda enemy_x_hi, x
+  lda enemy_x_hi,x
   adc #$00
-  sta enemy_x_hi, x
+  sta enemy_x_hi,x
   jmp FinishedSettingXPositions
 
 ; negate A (two's complement: A = -A)
@@ -400,19 +400,19 @@ MoveLeft:
   beq DoNotChangeSpriteX
 FullPixelLeft:
   sec
-  lda enemy_x_hi, x
+  lda enemy_x_hi,x
   sbc enemy_x_velocity
-  sta enemy_x_hi, x
+  sta enemy_x_hi,x
   jmp FinishedSettingXPositions
 SubPixelLeft:
   sec
-  lda enemy_x_lo, x
+  lda enemy_x_lo,x
   sbc enemy_x_velocity
-  sta enemy_x_lo, x
+  sta enemy_x_lo,x
 
-  lda enemy_x_hi, x
+  lda enemy_x_hi,x
   sbc #$00
-  sta enemy_x_hi, x
+  sta enemy_x_hi,x
 
 DoNotChangeSpriteX:
 
@@ -433,19 +433,19 @@ MoveDown:
 
 FullPixelDown:
   clc
-  lda enemy_y_hi, x
+  lda enemy_y_hi,x
   adc enemy_y_velocity
-  sta enemy_y_hi, x
+  sta enemy_y_hi,x
   jmp FinishedSettingYPositions
 SubPixelDown:
   clc
-  lda enemy_y_lo, x
+  lda enemy_y_lo,x
   adc enemy_y_velocity
-  sta enemy_y_lo, x
+  sta enemy_y_lo,x
 
-  lda enemy_y_hi, x
+  lda enemy_y_hi,x
   adc #$00
-  sta enemy_y_hi, x
+  sta enemy_y_hi,x
   jmp FinishedSettingYPositions
 
 ; negate A (two's complement: A = -A)
@@ -462,19 +462,19 @@ MoveUp:
   beq FinishedSettingYPositions
 FullPixelUp:
   sec
-  lda enemy_y_hi, x
+  lda enemy_y_hi,x
   sbc enemy_y_velocity
-  sta enemy_y_hi, x
+  sta enemy_y_hi,x
   jmp FinishedSettingYPositions
 SubPixelUp:
   sec
-  lda enemy_y_lo, x
+  lda enemy_y_lo,x
   sbc enemy_y_velocity
-  sta enemy_y_lo, x
+  sta enemy_y_lo,x
 
-  lda enemy_y_hi, x
+  lda enemy_y_hi,x
   sbc #$00
-  sta enemy_y_hi, x
+  sta enemy_y_hi,x
 
 FinishedSettingYPositions:
 
@@ -498,9 +498,9 @@ done:
 ; graphics
 ; --------------------------------------------------
   ldy enemy_frame_to_draw
-  lda frames_lo_table, y
+  lda frames_lo_table,y
   sta zp_scratch_04_lo
-  lda frames_hi_table, y
+  lda frames_hi_table,y
   sta zp_scratch_04_hi
   frame = zp_scratch_04
 
@@ -508,9 +508,9 @@ done:
 ; add x and y position of current enemy to pointer
 ; --------------------------------------------------
   ldx current_enemy
-  lda enemy_y_hi, x
+  lda enemy_y_hi,x
   sta zp_scratch_00
-  lda enemy_x_hi, x
+  lda enemy_x_hi,x
   sta zp_scratch_02
   xpos = zp_scratch_00
   ypos = zp_scratch_02
@@ -531,17 +531,17 @@ done:
   ldy #0
 
   lda xpos
-  sta ENEMY_OAM_START, x
+  sta ENEMY_OAM_START,x
   inx
-  lda (frame), y
-  sta ENEMY_OAM_START, x
+  lda (frame),y
+  sta ENEMY_OAM_START,x
   inx
   iny
-  lda (frame), y
-  sta ENEMY_OAM_START, x
+  lda (frame),y
+  sta ENEMY_OAM_START,x
   inx
   lda ypos
-  sta ENEMY_OAM_START, x
+  sta ENEMY_OAM_START,x
 
 ; --------------------------------------------------
 ; draw top right
@@ -549,19 +549,19 @@ done:
   inx
   iny
   lda xpos
-  sta ENEMY_OAM_START, x
+  sta ENEMY_OAM_START,x
   inx
-  lda (frame), y
-  sta ENEMY_OAM_START, x
+  lda (frame),y
+  sta ENEMY_OAM_START,x
   inx
   iny
-  lda (frame), y
-  sta ENEMY_OAM_START, x
+  lda (frame),y
+  sta ENEMY_OAM_START,x
   inx
   lda ypos
   clc
   adc #$08
-  sta ENEMY_OAM_START, x
+  sta ENEMY_OAM_START,x
 
 ; --------------------------------------------------
 ; draw bottom left
@@ -571,17 +571,17 @@ done:
   lda xpos
   clc
   adc #$08
-  sta ENEMY_OAM_START, x
+  sta ENEMY_OAM_START,x
   inx
-  lda (frame), y
-  sta ENEMY_OAM_START, x
+  lda (frame),y
+  sta ENEMY_OAM_START,x
   inx
   iny
-  lda (frame), y
-  sta ENEMY_OAM_START, x
+  lda (frame),y
+  sta ENEMY_OAM_START,x
   inx
   lda ypos
-  sta ENEMY_OAM_START, x
+  sta ENEMY_OAM_START,x
 
 ; --------------------------------------------------
 ; draw bottom right
@@ -591,19 +591,19 @@ done:
   lda xpos
   clc
   adc #$08
-  sta ENEMY_OAM_START, x
+  sta ENEMY_OAM_START,x
   inx
-  lda (frame), y
-  sta ENEMY_OAM_START, x
+  lda (frame),y
+  sta ENEMY_OAM_START,x
   inx
   iny
-  lda (frame), y
-  sta ENEMY_OAM_START, x
+  lda (frame),y
+  sta ENEMY_OAM_START,x
   inx
   lda ypos
   clc
   adc #$08
-  sta ENEMY_OAM_START, x
+  sta ENEMY_OAM_START,x
 
   RESTORE_REGISTERS
   rts
@@ -641,48 +641,48 @@ dont_reset_spawn_num:
 ; set bit 7 of enemy flag - enemy is now alive
 ; --------------------------------------------------
   lda #ENEMY_ALIVE
-  sta enemy_flags, x
+  sta enemy_flags,x
 
 ; --------------------------------------------------
 ; set initial x and y positions of enemy
 ; --------------------------------------------------
-  lda spawn_enemy_xpos_table, y
-  sta enemy_x_hi, x
-  lda spawn_enemy_ypos_table, y
-  sta enemy_y_hi, x
+  lda spawn_enemy_xpos_table,y
+  sta enemy_x_hi,x
+  lda spawn_enemy_ypos_table,y
+  sta enemy_y_hi,x
 
 ; --------------------------------------------------
 ; set initial health of the enemy
 ; TODO, probably needs to be pulled from a table
 ; --------------------------------------------------
-  lda spawn_enemy_health_table, y
-  sta enemy_health, x
+  lda spawn_enemy_health_table,y
+  sta enemy_health,x
 
 ; --------------------------------------------------
 ; Set the type of enemy that will spawn
 ; --------------------------------------------------
-  lda spawn_enemy_type_table, y
-  sta enemy_type, x
+  lda spawn_enemy_type_table,y
+  sta enemy_type,x
 
 ; --------------------------------------------------
 ; Set the flight path for the enemy
 ; --------------------------------------------------
-  lda spawn_enemy_path_table, y
-  sta enemy_path, x
+  lda spawn_enemy_path_table,y
+  sta enemy_path,x
 
 ; --------------------------------------------------
 ; Initialise the index this enemy will use as it reads
 ; flight path data from its flight path table
 ; --------------------------------------------------
   lda #0
-  sta enemy_path_index, x
+  sta enemy_path_index,x
 
 ; --------------------------------------------------
 ; Set the frame number to $FF in prep for animation
 ; to begin.
 ; --------------------------------------------------
   lda #$00
-  sta enemy_frame_number, x
+  sta enemy_frame_number,x
 
   RESTORE_REGISTERS
   rts

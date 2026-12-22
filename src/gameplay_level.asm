@@ -23,10 +23,10 @@ skip_spawn_wait_decrement:
   inc enemy_spawn_script
   lda enemy_spawn_script
   tay
-  lda spawn_enemy_qty_table, y
+  lda spawn_enemy_qty_table,y
   tax
 
-  lda spawn_enemy_wait_table, y
+  lda spawn_enemy_wait_table,y
   sta enemy_spawn_wait
 
 spawn:
@@ -80,15 +80,8 @@ dont_shoot_spread:
   sta player_bullet_spawn_number ; not really needed?
 dont_reset_change:
 
-
-
-; --------------------------------------------------
-; 
-; --------------------------------------------------
   jsr move_player
   jsr draw_player
-
-next_row_is_prepared:
 
   rts
 .endproc

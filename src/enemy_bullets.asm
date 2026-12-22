@@ -74,7 +74,7 @@ enemy_bullet_y_vel_table:
 
 bullet_loop:
   stx current_enemy_bullet
-  lda enemy_bullet_flags, x
+  lda enemy_bullet_flags,x
   and #ENEMY_BULLET_ALIVE
   beq next_bullet
   jsr UpdateEnemyBullets
@@ -92,16 +92,16 @@ next_bullet:
 
   ldx current_enemy_bullet
 
-  ldy enemy_bullet_type, x
-  lda enemy_bullet_x_vel_table, y
+  ldy enemy_bullet_type,x
+  lda enemy_bullet_x_vel_table,y
   sta enemy_bullet_x_vel
-  lda enemy_bullet_y_vel_table, y
+  lda enemy_bullet_y_vel_table,y
   sta enemy_bullet_y_vel
 
 ; --------------------------------------------------
 ; Dont process inactive enemy bullets
 ; --------------------------------------------------
-  lda enemy_bullet_flags, x
+  lda enemy_bullet_flags,x
   and #ENEMY_BULLET_ALIVE
   bne enemy_bullet_alive
   jmp done
@@ -110,27 +110,27 @@ enemy_bullet_alive:
 ; --------------------------------------------------
 ; Remove enemy bullets that go off screen
 ; --------------------------------------------------
-  lda enemy_bullet_y, x
+  lda enemy_bullet_y,x
   cmp #240
   bcc bullet_on_screen
 ; move bullet off screen and set it inactive
   lda #ENEMY_BULLET_DEAD
-  sta enemy_bullet_flags, x
+  sta enemy_bullet_flags,x
   lda #$F0
-  sta enemy_bullet_y, x
+  sta enemy_bullet_y,x
 ; still need to draw inactive bullet to clear OAM
   jsr DrawEnemyBullets
   jmp done
 bullet_on_screen:
 
-  lda enemy_bullet_x, x
+  lda enemy_bullet_x,x
   cmp #255
   bcc bullet_on_screen2
 ; move bullet off screen and set it inactive
   lda #ENEMY_BULLET_DEAD
-  sta enemy_bullet_flags, x
+  sta enemy_bullet_flags,x
   lda #$F0
-  sta enemy_bullet_y, x
+  sta enemy_bullet_y,x
 ; still need to draw inactive bullet to clear OAM
   jsr DrawEnemyBullets
   jmp done
@@ -139,15 +139,15 @@ bullet_on_screen2:
 ; --------------------------------------------------
 ; Update enemy bullet y position
 ; --------------------------------------------------
-  lda enemy_bullet_y, x
+  lda enemy_bullet_y,x
   clc
   adc enemy_bullet_y_vel
-  sta enemy_bullet_y, x
+  sta enemy_bullet_y,x
 
-  lda enemy_bullet_x, x
+  lda enemy_bullet_x,x
   clc
   adc enemy_bullet_x_vel
-  sta enemy_bullet_x, x
+  sta enemy_bullet_x,x
 
 ; --------------------------------------------------
 ; Check if bullet has collided with an enemy
@@ -168,11 +168,11 @@ done:
   SAVE_REGISTERS
 
   ldx current_enemy_bullet
-  ldy enemy_bullet_type, x
-  lda enemy_bullet_gfx_table, y
+  ldy enemy_bullet_type,x
+  lda enemy_bullet_gfx_table,y
   sta enemy_bullet_gfx
 
-; x is the current bulley
+; x is the current bullet
 ; y is the particular OAM slot for that bullet
   lda current_enemy_bullet
   tax
@@ -182,14 +182,14 @@ done:
 
 
 
-  lda enemy_bullet_y, x
-  sta ENEMY_BULLET_OAM_START, y
+  lda enemy_bullet_y,x
+  sta ENEMY_BULLET_OAM_START,y
   lda enemy_bullet_gfx
-  sta ENEMY_BULLET_OAM_START+1, y
+  sta ENEMY_BULLET_OAM_START+1,y
   lda #$03
-  sta ENEMY_BULLET_OAM_START+2, y
-  lda enemy_bullet_x, x
-  sta ENEMY_BULLET_OAM_START+3, y
+  sta ENEMY_BULLET_OAM_START+2,y
+  lda enemy_bullet_x,x
+  sta ENEMY_BULLET_OAM_START+3,y
 
   RESTORE_REGISTERS
   rts
@@ -199,7 +199,7 @@ done:
   ;SAVE_REGISTERS
   inc enemy_bullet_spawn_number
   ldy enemy_bullet_spawn_number
-  sta enemy_bullet_type, y
+  sta enemy_bullet_type,y
 
   
   lda enemy_bullet_spawn_number
@@ -215,18 +215,18 @@ shoot_bullet:
   ldx current_enemy
   ldy enemy_bullet_spawn_number
 
-  lda enemy_x_hi, x
+  lda enemy_x_hi,x
   clc
   adc #4
-  sta enemy_bullet_x, y
-  lda enemy_y_hi, x
+  sta enemy_bullet_x,y
+  lda enemy_y_hi,x
   clc
   adc #4
-  sta enemy_bullet_y, y
+  sta enemy_bullet_y,y
 
   ldx enemy_bullet_spawn_number
   ora #ENEMY_BULLET_ALIVE
-  sta enemy_bullet_flags, y
+  sta enemy_bullet_flags,y
 
 ; --------------------------------------------------
 ; Play sound fx
@@ -256,41 +256,41 @@ done:
   ldx #$00 ;use y for indexing the bullet positions
 
   ;is bullet active?
-  lda enemy_bullet_flags, y
+  lda enemy_bullet_flags,y
   and #%10000000 ; bullet flag is %00000000 go to done bullet flag is %10000000 update position
   beq NoCollision
 
 check:
 ; Check if A is to the left of B
-  lda enemy_bullet_x, y
+  lda enemy_bullet_x,y
   clc
   adc #BULLET_1_WIDTH
-  cmp enemy_x_hi, x
+  cmp enemy_x_hi,x
   bcc NoCollision  ; A is to the left of B
 
 ; Check if A is to the right of B
-  lda enemy_x_hi, x
+  lda enemy_x_hi,x
   clc
   adc #ENEMY_WIDTH
-  cmp enemy_bullet_x, y
+  cmp enemy_bullet_x,y
   bcc NoCollision  ; A is to the right of B
 
 ; Check if A is above B
-  lda enemy_bullet_y, y
+  lda enemy_bullet_y,y
   clc
   adc #BULLET_1_HEIGHT
-  cmp enemy_y_hi, x
+  cmp enemy_y_hi,x
   bcc NoCollision  ; A is above B
 
 ; Check if A is below B
-  lda enemy_y_hi, x
+  lda enemy_y_hi,x
   clc
   adc #ENEMY_HEIGHT
-  cmp enemy_bullet_y, y
+  cmp enemy_bullet_y,y
   bcc NoCollision  ; A is below B
 
 ;;;
-  lda enemy_flags, x
+  lda enemy_flags,x
   and #ENEMY_EXPLODING
   bne enemy_is_exploding
 ; --------------------------------------------------
@@ -299,11 +299,11 @@ check:
 ; Remove bullet.
 ; Play appropriate sound effect.
 ; --------------------------------------------------
-  lda enemy_flags, x
+  lda enemy_flags,x
   ora #ENEMY_HIT
-  sta enemy_flags, x
+  sta enemy_flags,x
   lda #TIME_TO_DISPLAY_ENEMY_HIT_FRAME
-  sta enemy_frame_number, x
+  sta enemy_frame_number,x
 
   txa
   pha
@@ -319,21 +319,21 @@ check:
 
 ; Remove enemy & bullet.
   lda #$F0
-  sta enemy_bullet_y, y
+  sta enemy_bullet_y,y
   lda #$00
-  sta enemy_bullet_x, y
-  sta enemy_bullet_flags, y
+  sta enemy_bullet_x,y
+  sta enemy_bullet_flags,y
 
 ; Remove some enemy health and destroy enemy if needs be
-  dec enemy_health, x
-  lda enemy_health, x
+  dec enemy_health,x
+  lda enemy_health,x
   cmp #0
   bne enemy_has_health_remaining
-  lda enemy_flags, x
+  lda enemy_flags,x
   ora #ENEMY_EXPLODING
-  sta enemy_flags, x
+  sta enemy_flags,x
   lda #$00
-  sta enemy_frame_number, x
+  sta enemy_frame_number,x
 
 ; --------------------------------------------------
 ; Play explosion sfx.

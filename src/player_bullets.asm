@@ -65,7 +65,7 @@ player_bullet_spawn_number: .res 1
 
 bullet_loop:
   stx current_player_bullet
-  lda player_bullet_flags, x
+  lda player_bullet_flags,x
   and #PLAYER_BULLET_ALIVE
   beq next_bullet
   jsr UpdatePlayerBullets
@@ -86,7 +86,7 @@ next_bullet:
 ; --------------------------------------------------
 ; Dont process inactive player bullets
 ; --------------------------------------------------
-  lda player_bullet_flags, x
+  lda player_bullet_flags,x
   and #PLAYER_BULLET_ALIVE
   bne player_bullet_alive
   jmp done
@@ -95,14 +95,14 @@ player_bullet_alive:
 ; --------------------------------------------------
 ; Remove player bullets that go off the top of the screen
 ; --------------------------------------------------
-  lda player_bullet_y_hi, x
+  lda player_bullet_y_hi,x
   cmp #8
   bcs bullet_on_screen
 ; move bullet off screen and set it inactive
   lda #PLAYER_BULLET_DEAD
-  sta player_bullet_flags, x
+  sta player_bullet_flags,x
   lda #$F0
-  sta player_bullet_y_hi, x
+  sta player_bullet_y_hi,x
 ; still need to draw inactive bullet to clear OAM
   jsr DrawPlayerBullets
   jmp done
@@ -111,15 +111,15 @@ bullet_on_screen:
 ; --------------------------------------------------
 ; Update player bulley y position
 ; --------------------------------------------------
-  lda player_bullet_y_hi, x
+  lda player_bullet_y_hi,x
   sec
   sbc #4 ; bullet velocity
-  sta player_bullet_y_hi, x
+  sta player_bullet_y_hi,x
 
-  lda player_bullet_x_hi, x
+  lda player_bullet_x_hi,x
   clc
-  adc player_bullet_x_speed, x ; bullet velocity
-  sta player_bullet_x_hi, x
+  adc player_bullet_x_speed,x ; bullet velocity
+  sta player_bullet_x_hi,x
 
 ; --------------------------------------------------
 ; Check if bullet has collided with an enemy
@@ -147,14 +147,14 @@ done:
   asl a
   tay
 
-  lda player_bullet_y_hi, x
-  sta PLAYER_BULLET_OAM_START, y
+  lda player_bullet_y_hi,x
+  sta PLAYER_BULLET_OAM_START,y
   lda player_bullet_gfx
-  sta PLAYER_BULLET_OAM_START+1, y
+  sta PLAYER_BULLET_OAM_START+1,y
   lda player_bullet_palette
-  sta PLAYER_BULLET_OAM_START+2, y
-  lda player_bullet_x_hi, x
-  sta PLAYER_BULLET_OAM_START+3, y
+  sta PLAYER_BULLET_OAM_START+2,y
+  lda player_bullet_x_hi,x
+  sta PLAYER_BULLET_OAM_START+3,y
 
   RESTORE_REGISTERS
   rts
@@ -173,21 +173,21 @@ done:
 shoot_bullet:
   ldx player_bullet_spawn_number
   lda #PLAYER_BULLET_ALIVE
-  sta player_bullet_flags, x
+  sta player_bullet_flags,x
 
 ; --------------------------------------------------
 ; set initial x and y positions of bullet
 ; --------------------------------------------------
 
   lda #$00
-  sta player_bullet_x_speed, x
+  sta player_bullet_x_speed,x
 
   lda player_x
   clc
   adc #4
-  sta player_bullet_x_hi, x
+  sta player_bullet_x_hi,x
   lda player_y
-  sta player_bullet_y_hi, x
+  sta player_bullet_y_hi,x
 
 
 ; --------------------------------------------------
@@ -218,21 +218,21 @@ done:
 shoot_bullet1:
   ldx player_bullet_spawn_number
   lda #PLAYER_BULLET_ALIVE
-  sta player_bullet_flags, x
+  sta player_bullet_flags,x
 
 ; --------------------------------------------------
 ; set initial x and y positions of bullet
 ; --------------------------------------------------
 
   lda #$01
-  sta player_bullet_x_speed, x
+  sta player_bullet_x_speed,x
 
   lda player_x
   clc
   adc #4
-  sta player_bullet_x_hi, x
+  sta player_bullet_x_hi,x
   lda player_y
-  sta player_bullet_y_hi, x
+  sta player_bullet_y_hi,x
 
 
   ;;;;;2
@@ -246,21 +246,21 @@ shoot_bullet1:
 shoot_bullet2:
   ldx player_bullet_spawn_number
   lda #PLAYER_BULLET_ALIVE
-  sta player_bullet_flags, x
+  sta player_bullet_flags,x
 
 ; --------------------------------------------------
 ; set initial x and y positions of bullet
 ; --------------------------------------------------
 
   lda #$00
-  sta player_bullet_x_speed, x
+  sta player_bullet_x_speed,x
 
   lda player_x
   clc
   adc #4
-  sta player_bullet_x_hi, x
+  sta player_bullet_x_hi,x
   lda player_y
-  sta player_bullet_y_hi, x
+  sta player_bullet_y_hi,x
 
   ;;;;;3
 
@@ -274,21 +274,21 @@ shoot_bullet2:
 shoot_bullet3:
   ldx player_bullet_spawn_number
   lda #PLAYER_BULLET_ALIVE
-  sta player_bullet_flags, x
+  sta player_bullet_flags,x
 
 ; --------------------------------------------------
 ; set initial x and y positions of bullet
 ; --------------------------------------------------
 
   lda #$FF
-  sta player_bullet_x_speed, x
+  sta player_bullet_x_speed,x
 
   lda player_x
   clc
   adc #4
-  sta player_bullet_x_hi, x
+  sta player_bullet_x_hi,x
   lda player_y
-  sta player_bullet_y_hi, x
+  sta player_bullet_y_hi,x
 
 
 ; --------------------------------------------------
@@ -313,41 +313,41 @@ done:
   ldx #$00 ;use y for indexing the bullet positions
 
   ;is bullet active?
-  lda player_bullet_flags, y
+  lda player_bullet_flags,y
   and #%10000000 ; bullet flag is %00000000 go to done bullet flag is %10000000 update position
   beq NoCollision
 
 check:
 ; Check if A is to the left of B
-  lda player_bullet_x_hi, y
+  lda player_bullet_x_hi,y
   clc
   adc #BULLET_1_WIDTH
-  cmp enemy_x_hi, x
+  cmp enemy_x_hi,x
   bcc NoCollision  ; A is to the left of B
 
 ; Check if A is to the right of B
-  lda enemy_x_hi, x
+  lda enemy_x_hi,x
   clc
   adc #ENEMY_WIDTH
-  cmp player_bullet_x_hi, y
+  cmp player_bullet_x_hi,y
   bcc NoCollision  ; A is to the right of B
 
 ; Check if A is above B
-  lda player_bullet_y_hi, y
+  lda player_bullet_y_hi,y
   clc
   adc #BULLET_1_HEIGHT
-  cmp enemy_y_hi, x
+  cmp enemy_y_hi,x
   bcc NoCollision  ; A is above B
 
 ; Check if A is below B
-  lda enemy_y_hi, x
+  lda enemy_y_hi,x
   clc
   adc #ENEMY_HEIGHT
-  cmp player_bullet_y_hi, y
+  cmp player_bullet_y_hi,y
   bcc NoCollision  ; A is below B
 
 ;;;
-  lda enemy_flags, x
+  lda enemy_flags,x
   and #ENEMY_EXPLODING
   bne enemy_is_exploding
 ; --------------------------------------------------
@@ -356,11 +356,11 @@ check:
 ; Remove bullet.
 ; Play appropriate sound effect.
 ; --------------------------------------------------
-  lda enemy_flags, x
+  lda enemy_flags,x
   ora #ENEMY_HIT
-  sta enemy_flags, x
+  sta enemy_flags,x
   lda #TIME_TO_DISPLAY_ENEMY_HIT_FRAME
-  sta enemy_frame_number, x
+  sta enemy_frame_number,x
 
   txa
   pha
@@ -376,21 +376,21 @@ check:
 
 ; Remove enemy & bullet.
   lda #$F0
-  sta player_bullet_y_hi, y
+  sta player_bullet_y_hi,y
   lda #$00
-  sta player_bullet_x_hi, y
-  sta player_bullet_flags, y
+  sta player_bullet_x_hi,y
+  sta player_bullet_flags,y
 
 ; Remove some enemy health and destroy enemy if needs be
-  dec enemy_health, x
-  lda enemy_health, x
+  dec enemy_health,x
+  lda enemy_health,x
   cmp #0
   bne enemy_has_health_remaining
-  lda enemy_flags, x
+  lda enemy_flags,x
   ora #ENEMY_EXPLODING
-  sta enemy_flags, x
+  sta enemy_flags,x
   lda #$00
-  sta enemy_frame_number, x
+  sta enemy_frame_number,x
 
 ; --------------------------------------------------
 ; Play explosion sfx.
