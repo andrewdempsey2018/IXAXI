@@ -199,501 +199,151 @@ stage1_screen2_attribs_table:
   .byte %01010101,%01010101,%01010101,%01010101,%01010101,%01010101,%01010101,%01010101 ; top
 
 stage1_screen3_table:
-  .byte $17,$17,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B
-  .byte $18,$18,$17,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B
-  .byte $18,$18,$18,$17,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B
-  .byte $18,$18,$18,$18,$17,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B
-  .byte $18,$18,$18,$18,$18,$17,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B
-  .byte $18,$18,$18,$18,$18,$18,$17,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B
-  .byte $18,$18,$18,$18,$18,$18,$18,$17,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B
-  .byte $18,$18,$18,$18,$18,$18,$18,$18,$17,$1B,$1B,$1B,$1B,$1B,$1B,$1B
-  .byte $18,$18,$18,$18,$18,$18,$18,$18,$18,$17,$1B,$1B,$1B,$1B,$1B,$1B
-  .byte $18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$17,$1B,$1B,$1B,$1B,$1B
-  .byte $18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$17,$1B,$1B,$1B,$1B
-  .byte $18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$17,$1B,$1B,$1B
-  .byte $18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$17,$1B,$1B
-  .byte $18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$17,$1B
-  .byte $18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$17
+  .byte $37,$37,$37,$37,$37,$37,$37,$37,$37,$37,$37,$37,$37,$37,$37,$37 ; bottom
+  .byte $37,$37,$37,$37,$37,$37,$37,$37,$37,$37,$37,$37,$37,$37,$37,$37
+  .byte $37,$37,$37,$37,$37,$37,$37,$37,$37,$37,$37,$37,$37,$37,$37,$37
+  .byte $37,$37,$37,$37,$37,$37,$37,$37,$37,$37,$37,$37,$37,$37,$37,$37
+  .byte $37,$37,$37,$37,$37,$37,$37,$37,$37,$37,$37,$37,$37,$37,$37,$37
+  .byte $37,$37,$2F,$37,$37,$37,$37,$37,$37,$37,$37,$37,$37,$37,$37,$37
+  .byte $37,$37,$37,$37,$37,$37,$37,$37,$37,$37,$37,$37,$37,$37,$37,$37
+  .byte $37,$37,$37,$37,$37,$37,$37,$37,$37,$37,$37,$37,$37,$37,$37,$37
+  .byte $37,$37,$37,$37,$37,$37,$37,$37,$37,$37,$37,$37,$37,$37,$37,$37
+  .byte $37,$37,$30,$37,$37,$37,$37,$37,$37,$37,$37,$37,$37,$37,$37,$37
+  .byte $37,$37,$37,$37,$37,$37,$37,$37,$37,$37,$37,$37,$37,$37,$37,$37
+  .byte $37,$37,$37,$37,$37,$37,$37,$37,$37,$37,$37,$2F,$37,$37,$37,$37
+  .byte $37,$37,$37,$37,$37,$37,$37,$37,$37,$37,$37,$37,$37,$37,$37,$37
+  .byte $37,$37,$37,$37,$37,$37,$37,$37,$37,$37,$37,$37,$37,$37,$37,$37
+  .byte $37,$37,$37,$37,$37,$37,$37,$37,$37,$37,$37,$37,$37,$37,$37,$37 ; top
 
 stage1_screen3_attribs_table:
-  .byte $55,$55,$55,$55,$55,$55,$55,$55
-  .byte $55,$55,$55,$55,$55,$55,$55,$55
-  .byte $55,$55,$55,$55,$55,$55,$55,$55
-  .byte $55,$55,$55,$55,$55,$55,$55,$55
-  .byte $55,$55,$55,$55,$55,$55,$55,$55
-  .byte $55,$55,$55,$55,$55,$55,$55,$55
-  .byte $55,$55,$55,$55,$55,$55,$55,$55
-  .byte $55,$55,$55,$55,$55,$55,$55,$55
-
-stage1_screen4_table:
-  .byte $1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$17,$1A,$18
-  .byte $1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$17,$18,$18,$18
-  .byte $1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$17,$18,$18,$18,$18
-  .byte $1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$17,$18,$18,$18,$18,$18
-  .byte $1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$17,$18,$18,$18,$18,$18,$18
-  .byte $1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$17,$18,$18,$18,$18,$18,$18,$18
-  .byte $1B,$1B,$1B,$1B,$1B,$1B,$1B,$17,$18,$18,$18,$18,$18,$18,$18,$18
-  .byte $1B,$1B,$1B,$1B,$1B,$1B,$17,$18,$18,$18,$18,$18,$18,$18,$18,$18
-  .byte $1B,$1B,$1B,$1B,$1B,$17,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18
-  .byte $1B,$1B,$1B,$1B,$17,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18
-  .byte $1B,$1B,$1B,$17,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18
-  .byte $1B,$1B,$17,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18
-  .byte $1B,$17,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18
-  .byte $1A,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18
-  .byte $18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18
-
-stage1_screen4_attribs_table:
-  .byte $55,$55,$55,$55,$55,$55,$55,$55
-  .byte $55,$55,$55,$55,$55,$55,$55,$55
-  .byte $55,$55,$55,$55,$55,$55,$55,$55
-  .byte $55,$55,$55,$55,$55,$55,$55,$55
-  .byte $55,$55,$55,$55,$55,$55,$55,$55
-  .byte $55,$55,$55,$55,$55,$55,$55,$55
-  .byte $55,$55,$55,$55,$55,$55,$55,$55
-  .byte $55,$55,$55,$55,$55,$55,$55,$55
-
-stage1_screen5_table:
-  .byte $1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B
-  .byte $1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B
-  .byte $1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B
-  .byte $1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B
-  .byte $1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B
-  .byte $1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B
-  .byte $1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B
-  .byte $1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B
-  .byte $1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B
-  .byte $1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B
-  .byte $1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B
-  .byte $1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B
-  .byte $1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B
-  .byte $1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B
-  .byte $1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B
-stage1_screen5_attribs_table:
-  .byte $55,$55,$55,$55,$55,$55,$55,$55
-  .byte $55,$55,$55,$55,$55,$55,$55,$55
-  .byte $55,$55,$55,$55,$55,$55,$55,$55
-  .byte $55,$55,$55,$55,$55,$55,$55,$55
-  .byte $55,$55,$55,$55,$55,$55,$55,$55
-  .byte $55,$55,$55,$55,$55,$55,$55,$55
-  .byte $55,$55,$55,$55,$55,$55,$55,$55
-  .byte $55,$55,$55,$55,$55,$55,$55,$55
-
-stage1_screen6_table:
-  .byte $18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18
-  .byte $18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18
-  .byte $18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18
-  .byte $18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18
-  .byte $18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18
-  .byte $18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18
-  .byte $18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18
-  .byte $18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18
-  .byte $18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18
-  .byte $18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18
-  .byte $18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18
-  .byte $18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18
-  .byte $18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18
-  .byte $18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18
-  .byte $18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18
-stage1_screen6_attribs_table:
-  .byte $55,$55,$55,$55,$55,$55,$55,$55
-  .byte $55,$55,$55,$55,$55,$55,$55,$55
-  .byte $55,$55,$55,$55,$55,$55,$55,$55
-  .byte $55,$55,$55,$55,$55,$55,$55,$55
-  .byte $55,$55,$55,$55,$55,$55,$55,$55
-  .byte $55,$55,$55,$55,$55,$55,$55,$55
-  .byte $55,$55,$55,$55,$55,$55,$55,$55
-  .byte $55,$55,$55,$55,$55,$55,$55,$55
-
-stage1_screen7_table:
-  .byte $1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1F,$1B,$1F
-  .byte $1B,$1F,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1F,$1B
-  .byte $1F,$1B,$1B,$1E,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B
-  .byte $1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1D,$1B,$1B,$1B
-  .byte $1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B
-  .byte $1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$24,$25,$1B,$1B,$1B,$1B,$1B,$1B
-  .byte $1B,$1B,$1F,$1B,$1B,$1B,$1B,$1B,$22,$23,$1B,$1B,$1B,$1B,$1B,$1B
-  .byte $1B,$1F,$1B,$1F,$1B,$1B,$24,$25,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B
-  .byte $1B,$1B,$1B,$1B,$1B,$1B,$22,$23,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B
-  .byte $1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B
-  .byte $1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B
-  .byte $1E,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B
-  .byte $1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B
-  .byte $1B,$1B,$1E,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B
-  .byte $1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B
-stage1_screen7_attribs_table:
-  .byte $55,$55,$55,$55,$55,$55,$55,$55
-  .byte $55,$55,$55,$55,$55,$55,$55,$55
-  .byte $55,$55,$55,$55,$55,$55,$55,$55
-  .byte $55,$55,$55,$55,$55,$55,$55,$55
-  .byte $55,$55,$55,$55,$55,$55,$55,$55
-  .byte $55,$55,$55,$55,$55,$55,$55,$55
-  .byte $55,$55,$55,$55,$55,$55,$55,$55
-  .byte $55,$55,$55,$55,$55,$55,$55,$55
-
-stage1_screen8_table:
-.byte $1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1D,$17
-.byte $1B,$1B,$1B,$1B,$1B,$1D,$1B,$1B,$1B,$1B,$1F,$1B,$1F,$1B,$1B,$1B
-.byte $15,$14,$15,$14,$15,$14,$15,$14,$15,$16,$1B,$1F,$1B,$1B,$1B,$1B
-.byte $11,$11,$11,$11,$11,$11,$11,$11,$11,$12,$1B,$1B,$1B,$1B,$1B,$1B
-.byte $11,$11,$11,$11,$11,$11,$11,$11,$11,$12,$1B,$1B,$1B,$1B,$1B,$1B
-.byte $11,$11,$11,$11,$11,$11,$11,$11,$11,$12,$1B,$1B,$1B,$1B,$1B,$1B
-.byte $11,$11,$11,$11,$11,$11,$11,$11,$11,$12,$1B,$1B,$1B,$1B,$1B,$1B
-.byte $11,$11,$11,$11,$11,$11,$11,$11,$11,$12,$1B,$1B,$1B,$1B,$1B,$1B
-.byte $11,$11,$11,$11,$11,$11,$11,$11,$11,$12,$1B,$1B,$1B,$1B,$1B,$1B
-.byte $11,$11,$11,$11,$11,$11,$11,$11,$11,$12,$1B,$1B,$1B,$1B,$1F,$1B
-.byte $11,$11,$11,$11,$11,$11,$11,$11,$11,$12,$1B,$1D,$1B,$1B,$1F,$1B
-.byte $11,$11,$11,$11,$11,$11,$11,$11,$11,$12,$1B,$1B,$1B,$1B,$1B,$1F
-.byte $02,$02,$02,$02,$02,$02,$02,$02,$02,$03,$1B,$1B,$1B,$1B,$1B,$1B
-.byte $1B,$1B,$1B,$1B,$1B,$1B,$1F,$1B,$1F,$1B,$1B,$1B,$1B,$1B,$1B,$1B
-.byte $1B,$1B,$1B,$1B,$1B,$1B,$1B,$1F,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B
-
-stage1_screen8_attribs_table:
-.byte $05,$05,$05,$05,$05,$05,$05,$05
-.byte $50,$50,$50,$50,$50,$55,$55,$55
-.byte $00,$00,$00,$00,$00,$55,$55,$55
-.byte $00,$00,$00,$00,$00,$55,$55,$55
-.byte $00,$00,$00,$00,$00,$55,$55,$55
-.byte $00,$00,$00,$00,$00,$55,$55,$55
-.byte $00,$00,$00,$00,$00,$55,$55,$55
-.byte $55,$55,$55,$55,$55,$55,$55,$55
-
-stage1_screen9_table:
-  .byte $1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B
-  .byte $1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B
-  .byte $1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1F,$1B,$1B
-  .byte $1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1F,$1F
-  .byte $1B,$1F,$1B,$1F,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B
-  .byte $1B,$1B,$1F,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B
-  .byte $1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B
-  .byte $1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B
-  .byte $1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B
-  .byte $1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1F,$1B,$1F,$1B,$1B,$1B,$1B,$1B
-  .byte $1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1F,$1B,$1B,$1B,$1B,$1B,$1B
-  .byte $1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B
-  .byte $1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B
-  .byte $1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B
-  .byte $1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B
-
-stage1_screen9_attribs_table:
-.byte $55,$55,$55,$55,$55,$55,$55,$55 ; att 0
-.byte $55,$55,$55,$55,$55,$55,$55,$55 ; att 1
-.byte $55,$55,$55,$55,$55,$55,$55,$55 ; att 2
-.byte $55,$55,$55,$55,$55,$55,$55,$55 ; att 3
-.byte $55,$55,$55,$55,$55,$55,$55,$55 ; att 4
-.byte $55,$55,$55,$55,$55,$55,$55,$55 ; att 5
-.byte $55,$55,$55,$55,$55,$55,$55,$55 ; att 6
-.byte $55,$55,$55,$55,$55,$55,$55,$55 ; att 7
-
-stage1_screen10_table:
-  .byte $18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18
-  .byte $18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18
-  .byte $18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18
-  .byte $18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18
-  .byte $18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18
-  .byte $18,$18,$18,$18,$18,$18,$18,$28,$29,$18,$18,$20,$18,$18,$20,$18
-  .byte $18,$18,$18,$18,$21,$18,$18,$26,$27,$18,$18,$18,$20,$20,$18,$18
-  .byte $18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18
-  .byte $18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18
-  .byte $18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18
-  .byte $18,$18,$20,$18,$20,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18
-  .byte $18,$18,$18,$20,$18,$18,$18,$18,$18,$18,$18,$18,$21,$18,$18,$18
-  .byte $18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18
-  .byte $18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18
-  .byte $18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18
-stage1_screen10_attribs_table:
-.byte $55,$55,$55,$55,$55,$55,$55,$55 ; att 0
-.byte $55,$55,$55,$55,$55,$55,$55,$55 ; att 1
-.byte $55,$55,$55,$55,$55,$55,$55,$55 ; att 2
-.byte $55,$55,$55,$55,$55,$55,$55,$55 ; att 3
-.byte $55,$55,$55,$55,$55,$55,$55,$55 ; att 4
-.byte $55,$55,$55,$55,$55,$55,$55,$55 ; att 5
-.byte $55,$55,$55,$55,$55,$55,$55,$55 ; att 6
-.byte $55,$55,$55,$55,$55,$55,$55,$55 ; att 7
-
-stage1_screen11_table:
-  .byte $1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B
-  .byte $1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B
-  .byte $1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1E,$1E,$1B,$1B,$1B
-  .byte $1B,$1B,$1B,$09,$0A,$1B,$1B,$1B,$1B,$1B,$1B,$1D,$1B,$1B,$1B,$1B
-  .byte $1B,$1B,$1B,$07,$08,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B
-  .byte $1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B
-  .byte $1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B
-  .byte $1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B
-  .byte $1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B
-  .byte $1B,$1B,$1B,$1B,$1F,$1B,$1F,$1B,$1B,$1B,$09,$0A,$1B,$1B,$1B,$1B
-  .byte $1B,$1B,$1B,$1B,$1B,$1F,$1B,$1B,$1B,$1B,$07,$08,$1B,$1B,$1B,$1B
-  .byte $1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B
-  .byte $1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B
-  .byte $1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B
-  .byte $1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B
-stage1_screen11_attribs_table:
-.byte $55,$55,$55,$55,$55,$55,$55,$55 ; att 0
-.byte $55,$55,$55,$55,$55,$55,$55,$55 ; att 1
-.byte $55,$55,$55,$55,$55,$55,$55,$55 ; att 2
-.byte $55,$55,$55,$55,$55,$55,$55,$55 ; att 3
-.byte $55,$55,$55,$55,$55,$55,$55,$55 ; att 4
-.byte $55,$55,$55,$55,$55,$55,$55,$55 ; att 5
-.byte $55,$55,$55,$55,$55,$55,$55,$55 ; att 6
-.byte $55,$55,$55,$55,$55,$55,$55,$55 ; att 7
-
-stage1_screen12_table:
-  .byte $18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18
-  .byte $18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$20,$18,$18,$20,$18,$18
-  .byte $18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$20,$20,$18,$18,$18
-  .byte $18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18
-  .byte $18,$18,$18,$18,$21,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18
-  .byte $18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18
-  .byte $18,$18,$18,$18,$18,$18,$18,$18,$21,$18,$18,$18,$18,$18,$18,$18
-  .byte $18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$2C,$2D,$18
-  .byte $18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$2A,$2B,$18
-  .byte $18,$18,$18,$20,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18
-  .byte $18,$18,$18,$18,$20,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18
-  .byte $18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18
-  .byte $18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18
-  .byte $18,$18,$18,$18,$18,$18,$18,$18,$18,$21,$18,$18,$18,$18,$18,$18
-  .byte $18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18,$18
-
-stage1_screen12_attribs_table:
-.byte $55,$55,$55,$55,$55,$55,$55,$55 ; att 0
-.byte $55,$55,$55,$55,$55,$55,$55,$55 ; att 1
-.byte $55,$55,$55,$55,$55,$55,$55,$55 ; att 2
-.byte $55,$55,$55,$55,$55,$55,$55,$55 ; att 3
-.byte $55,$55,$55,$55,$55,$55,$55,$55 ; att 4
-.byte $55,$55,$55,$55,$55,$55,$55,$55 ; att 5
-.byte $55,$55,$55,$55,$55,$55,$55,$55 ; att 6
-.byte $55,$55,$55,$55,$55,$55,$55,$55 ; att 7
-
-stage1_screen13_table:
-.byte $1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B
-.byte $1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B
-.byte $1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B
-.byte $1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B
-.byte $1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B
-.byte $1B,$1B,$04,$05,$06,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B
-.byte $1B,$1B,$01,$02,$03,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B
-.byte $1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B
-.byte $1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B
-.byte $1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B
-.byte $1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$04,$05,$06,$1B,$1B,$1B,$1B
-.byte $1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$01,$02,$03,$1B,$1B,$1B,$1B
-.byte $1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B
-.byte $1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B
-.byte $1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B
-stage1_screen13_attribs_table:
-.byte $05,$05,$05,$05,$05,$05,$05,$05
-.byte $55,$55,$55,$55,$55,$55,$55,$55
-.byte $55,$55,$55,$55,$55,$55,$55,$55
-.byte $55,$00,$44,$55,$55,$55,$55,$55
-.byte $55,$55,$55,$55,$55,$55,$55,$55
-.byte $55,$55,$55,$55,$51,$50,$55,$55
-.byte $55,$55,$55,$55,$15,$05,$55,$55
-.byte $55,$55,$55,$55,$55,$55,$55,$55
-
-stage1_screen14_table:
-.byte $1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B
-.byte $1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B
-.byte $1B,$1B,$1B,$1F,$1F,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B
-.byte $1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B
-.byte $1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B
-.byte $1B,$1B,$1B,$1B,$1B,$1B,$1B,$1E,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B
-.byte $1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B
-.byte $1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B
-.byte $1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1F,$1B,$1F,$1B
-.byte $1B,$1D,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1F,$1B,$1B
-.byte $1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B
-.byte $1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B
-.byte $1B,$1B,$1B,$1B,$1B,$1B,$1B,$04,$05,$06,$1B,$1B,$1B,$1B,$1B,$1B
-.byte $1B,$1B,$1B,$1B,$1B,$1B,$1B,$01,$02,$03,$1B,$1B,$1B,$1B,$1B,$1B
-.byte $1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B
-
-stage1_screen14_attribs_table:
-.byte $55,$55,$55,$51,$50,$55,$55,$55
-.byte $55,$55,$55,$15,$05,$55,$55,$55
-.byte $55,$55,$55,$55,$55,$55,$55,$55
-.byte $55,$55,$55,$55,$55,$55,$55,$55
-.byte $55,$55,$55,$55,$55,$55,$55,$55
-.byte $55,$55,$55,$55,$55,$55,$55,$55
-.byte $05,$05,$05,$05,$05,$05,$05,$05
-.byte $55,$55,$55,$55,$55,$55,$55,$55
-
-stage1_screen15_table:
-.byte $1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B
-.byte $1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B
-.byte $1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1D,$13,$14,$15,$14,$15
-.byte $1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$0F,$11,$11,$11,$11
-.byte $1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$0F,$11,$11,$11,$11
-.byte $1B,$1B,$1F,$1F,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$0B,$0D,$0C,$0D,$0C
-.byte $1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B
-.byte $1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B
-.byte $1B,$1B,$1B,$1B,$1D,$1D,$1B,$1B,$1B,$1B,$1B,$1B,$1D,$1B,$13,$14
-.byte $1B,$1B,$1B,$1B,$1B,$1B,$1B,$1D,$1B,$1B,$1B,$1B,$1B,$1B,$0F,$11
-.byte $1B,$1B,$1B,$1B,$04,$05,$06,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$0F,$11
-.byte $1B,$1B,$1B,$1B,$01,$02,$03,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$0F,$11
-.byte $1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$0F,$11
-.byte $1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1F,$1F,$1B,$1B,$0B,$0C
-.byte $1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B,$1B
-
-stage1_screen15_attribs_table:
-.byte $05,$05,$05,$05,$05,$05,$05,$05
-.byte $55,$55,$55,$55,$55,$51,$50,$50
-.byte $55,$55,$55,$55,$55,$11,$00,$00
-.byte $55,$55,$55,$55,$55,$15,$05,$05
-.byte $55,$55,$55,$55,$55,$55,$55,$50
-.byte $55,$55,$50,$54,$55,$55,$55,$00
-.byte $55,$55,$05,$45,$55,$55,$55,$00
-.byte $55,$55,$55,$55,$55,$55,$55,$05
+  .byte %00000101,%00000101,%00000101,%00000101,%00000101,%00000101,%00000101,%00000101 ; bottom
+  .byte %01010101,%01010101,%01010101,%01010101,%01010101,%01010101,%01010101,%01010101
+  .byte %01010101,%01010101,%01010101,%01010101,%01010101,%01010101,%01010101,%01010101
+  .byte %01010101,%01010101,%01010101,%01010101,%01010101,%01010101,%01010101,%01010101
+  .byte %01010101,%01010101,%01010101,%01010101,%01010101,%01010101,%01010101,%01010101
+  .byte %01010101,%01010101,%01010101,%01010101,%01010101,%01010101,%01010101,%01010101
+  .byte %01010101,%01010101,%01010101,%01010101,%01010101,%01010101,%01010101,%01010101
+  .byte %01010101,%01010101,%01010101,%01010101,%01010101,%01010101,%01010101,%01010101 ; top
 
 stage1_sequence_hi_table:
-  .byte >stage1_screen3_table
-  .byte >stage1_screen3_table
-  .byte >stage1_screen6_table
-  .byte >stage1_screen6_table
-  .byte >stage1_screen10_table
-  .byte >stage1_screen6_table
-  .byte >stage1_screen12_table
-  .byte >stage1_screen6_table
   .byte >stage1_screen1_table
-  .byte >stage1_screen5_table
-  .byte >stage1_screen11_table
-  .byte >stage1_screen5_table
-  .byte >stage1_screen5_table
-  .byte >stage1_screen8_table
-  .byte >stage1_screen9_table
-  .byte >stage1_screen9_table
-  .byte >stage1_screen7_table
-  .byte >stage1_screen13_table
-  .byte >stage1_screen15_table
-  .byte >stage1_screen13_table
-  .byte >stage1_screen4_table
-  .byte >stage1_screen10_table
-  .byte >stage1_screen6_table
-  .byte >stage1_screen6_table
-  .byte >stage1_screen12_table
-  .byte >stage1_screen6_table
   .byte >stage1_screen2_table
-  .byte >stage1_screen9_table
-  .byte >stage1_screen8_table
-  .byte >stage1_screen9_table
-  .byte >stage1_screen5_table
-  .byte >stage1_screen5_table
-  .byte >stage1_screen5_table
-  .byte >stage1_screen5_table
-  .byte >stage1_screen5_table
-  .byte >stage1_screen5_table
+  .byte >stage1_screen3_table
+  .byte >stage1_screen3_table
+  .byte >stage1_screen3_table
+  .byte >stage1_screen3_table
+  .byte >stage1_screen3_table
+  .byte >stage1_screen3_table
+  .byte >stage1_screen3_table
+  .byte >stage1_screen3_table
+  .byte >stage1_screen3_table
+  .byte >stage1_screen3_table
+  .byte >stage1_screen3_table
+  .byte >stage1_screen3_table
+  .byte >stage1_screen3_table
+  .byte >stage1_screen3_table
+  .byte >stage1_screen3_table
+  .byte >stage1_screen3_table
+  .byte >stage1_screen3_table
+  .byte >stage1_screen3_table
+  .byte >stage1_screen3_table
+  .byte >stage1_screen3_table
+  .byte >stage1_screen3_table
+  .byte >stage1_screen3_table
+  .byte >stage1_screen3_table
+  .byte >stage1_screen3_table
+  .byte >stage1_screen3_table
+  .byte >stage1_screen3_table
 
 stage1_sequence_lo_table:
-  .byte <stage1_screen3_table
-  .byte <stage1_screen3_table
-  .byte <stage1_screen6_table
-  .byte <stage1_screen6_table
-  .byte <stage1_screen10_table
-  .byte <stage1_screen6_table
-  .byte <stage1_screen12_table
-  .byte <stage1_screen6_table
   .byte <stage1_screen1_table
-  .byte <stage1_screen5_table
-  .byte <stage1_screen11_table
-  .byte <stage1_screen5_table
-  .byte <stage1_screen5_table
-  .byte <stage1_screen8_table
-  .byte <stage1_screen9_table
-  .byte <stage1_screen9_table
-  .byte <stage1_screen7_table
-  .byte <stage1_screen13_table
-  .byte <stage1_screen15_table
-  .byte <stage1_screen13_table
-  .byte <stage1_screen4_table
-  .byte <stage1_screen10_table
-  .byte <stage1_screen6_table
-  .byte <stage1_screen6_table
-  .byte <stage1_screen12_table
-  .byte <stage1_screen6_table
   .byte <stage1_screen2_table
-  .byte <stage1_screen9_table
-  .byte <stage1_screen8_table
-  .byte <stage1_screen9_table
-  .byte <stage1_screen5_table
-  .byte <stage1_screen5_table
-  .byte <stage1_screen5_table
-  .byte <stage1_screen5_table
-  .byte <stage1_screen5_table
-  .byte <stage1_screen5_table
+  .byte <stage1_screen3_table
+  .byte <stage1_screen3_table
+  .byte <stage1_screen3_table
+  .byte <stage1_screen3_table
+  .byte <stage1_screen3_table
+  .byte <stage1_screen3_table
+  .byte <stage1_screen3_table
+  .byte <stage1_screen3_table
+  .byte <stage1_screen3_table
+  .byte <stage1_screen3_table
+  .byte <stage1_screen3_table
+  .byte <stage1_screen3_table
+  .byte <stage1_screen3_table
+  .byte <stage1_screen3_table
+  .byte <stage1_screen3_table
+  .byte <stage1_screen3_table
+  .byte <stage1_screen3_table
+  .byte <stage1_screen3_table
+  .byte <stage1_screen3_table
+  .byte <stage1_screen3_table
+  .byte <stage1_screen3_table
+  .byte <stage1_screen3_table
+  .byte <stage1_screen3_table
+  .byte <stage1_screen3_table
+  .byte <stage1_screen3_table
+  .byte <stage1_screen3_table
 
 stage1_attribs_sequence_hi_table:
-  .byte >stage1_screen3_attribs_table
-  .byte >stage1_screen3_attribs_table
-  .byte >stage1_screen6_attribs_table
-  .byte >stage1_screen6_attribs_table
-  .byte >stage1_screen10_attribs_table
-  .byte >stage1_screen6_attribs_table
-  .byte >stage1_screen12_attribs_table
-  .byte >stage1_screen6_attribs_table
   .byte >stage1_screen1_attribs_table
-  .byte >stage1_screen5_attribs_table
-  .byte >stage1_screen11_attribs_table
-  .byte >stage1_screen5_attribs_table
-  .byte >stage1_screen5_attribs_table
-  .byte >stage1_screen8_attribs_table
-  .byte >stage1_screen9_attribs_table
-  .byte >stage1_screen9_attribs_table
-  .byte >stage1_screen7_attribs_table
-  .byte >stage1_screen13_attribs_table
-  .byte >stage1_screen15_attribs_table
-  .byte >stage1_screen13_attribs_table
-  .byte >stage1_screen4_attribs_table
-  .byte >stage1_screen10_attribs_table
-  .byte >stage1_screen6_attribs_table
-  .byte >stage1_screen6_attribs_table
-  .byte >stage1_screen12_attribs_table
-  .byte >stage1_screen6_attribs_table
   .byte >stage1_screen2_attribs_table
-  .byte >stage1_screen9_attribs_table
-  .byte >stage1_screen8_attribs_table
-  .byte >stage1_screen9_attribs_table
-  .byte >stage1_screen5_attribs_table
-  .byte >stage1_screen5_attribs_table
-  .byte >stage1_screen5_attribs_table
-  .byte >stage1_screen5_attribs_table
-  .byte >stage1_screen5_attribs_table
-  .byte >stage1_screen5_attribs_table
+  .byte >stage1_screen3_attribs_table
+  .byte >stage1_screen3_attribs_table
+  .byte >stage1_screen3_attribs_table
+  .byte >stage1_screen3_attribs_table
+  .byte >stage1_screen3_attribs_table
+  .byte >stage1_screen3_attribs_table
+  .byte >stage1_screen3_attribs_table
+  .byte >stage1_screen3_attribs_table
+  .byte >stage1_screen3_attribs_table
+  .byte >stage1_screen3_attribs_table
+  .byte >stage1_screen3_attribs_table
+  .byte >stage1_screen3_attribs_table
+  .byte >stage1_screen3_attribs_table
+  .byte >stage1_screen3_attribs_table
+  .byte >stage1_screen3_attribs_table
+  .byte >stage1_screen3_attribs_table
+  .byte >stage1_screen3_attribs_table
+  .byte >stage1_screen3_attribs_table
+  .byte >stage1_screen3_attribs_table
+  .byte >stage1_screen3_attribs_table
+  .byte >stage1_screen3_attribs_table
+  .byte >stage1_screen3_attribs_table
+  .byte >stage1_screen3_attribs_table
+  .byte >stage1_screen3_attribs_table
+  .byte >stage1_screen3_attribs_table
+  .byte >stage1_screen3_attribs_table
 
 stage1_attribs_sequence_lo_table:
-  .byte <stage1_screen3_attribs_table
-  .byte <stage1_screen3_attribs_table
-  .byte <stage1_screen6_attribs_table
-  .byte <stage1_screen6_attribs_table
-  .byte <stage1_screen10_attribs_table
-  .byte <stage1_screen6_attribs_table
-  .byte <stage1_screen12_attribs_table
-  .byte <stage1_screen6_attribs_table
   .byte <stage1_screen1_attribs_table
-  .byte <stage1_screen5_attribs_table
-  .byte <stage1_screen11_attribs_table
-  .byte <stage1_screen5_attribs_table
-  .byte <stage1_screen5_attribs_table
-  .byte <stage1_screen8_attribs_table
-  .byte <stage1_screen9_attribs_table
-  .byte <stage1_screen9_attribs_table
-  .byte <stage1_screen7_attribs_table
-  .byte <stage1_screen13_attribs_table
-  .byte <stage1_screen15_attribs_table
-  .byte <stage1_screen13_attribs_table
-  .byte <stage1_screen4_attribs_table
-  .byte <stage1_screen10_attribs_table
-  .byte <stage1_screen6_attribs_table
-  .byte <stage1_screen6_attribs_table
-  .byte <stage1_screen12_attribs_table
-  .byte <stage1_screen6_attribs_table
   .byte <stage1_screen2_attribs_table
-  .byte <stage1_screen9_attribs_table
-  .byte <stage1_screen8_attribs_table
-  .byte <stage1_screen9_attribs_table
-  .byte <stage1_screen5_attribs_table
-  .byte <stage1_screen5_attribs_table
-  .byte <stage1_screen5_attribs_table
-  .byte <stage1_screen5_attribs_table
-  .byte <stage1_screen5_attribs_table
-  .byte <stage1_screen5_attribs_table
+  .byte <stage1_screen3_attribs_table
+  .byte <stage1_screen3_attribs_table
+  .byte <stage1_screen3_attribs_table
+  .byte <stage1_screen3_attribs_table
+  .byte <stage1_screen3_attribs_table
+  .byte <stage1_screen3_attribs_table
+  .byte <stage1_screen3_attribs_table
+  .byte <stage1_screen3_attribs_table
+  .byte <stage1_screen3_attribs_table
+  .byte <stage1_screen3_attribs_table
+  .byte <stage1_screen3_attribs_table
+  .byte <stage1_screen3_attribs_table
+  .byte <stage1_screen3_attribs_table
+  .byte <stage1_screen3_attribs_table
+  .byte <stage1_screen3_attribs_table
+  .byte <stage1_screen3_attribs_table
+  .byte <stage1_screen3_attribs_table
+  .byte <stage1_screen3_attribs_table
+  .byte <stage1_screen3_attribs_table
+  .byte <stage1_screen3_attribs_table
+  .byte <stage1_screen3_attribs_table
+  .byte <stage1_screen3_attribs_table
+  .byte <stage1_screen3_attribs_table
+  .byte <stage1_screen3_attribs_table
+  .byte <stage1_screen3_attribs_table
+  .byte <stage1_screen3_attribs_table
 
 stage1_palette_table:
   .byte $21,$07,$17,$27

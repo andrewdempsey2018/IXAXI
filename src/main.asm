@@ -208,7 +208,7 @@ load_palette:
 
   lda #120
   sta player_x
-  lda #206
+  lda #192
   sta player_y
 
   ; hack

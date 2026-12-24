@@ -11,7 +11,7 @@ main.o:
     VECTORS           Offs=000000  Size=000006  Align=00001  Fill=0000
     CHR_ROM           Offs=000000  Size=00C000  Align=00001  Fill=0000
 stage1_data.o:
-    CODE0             Offs=0007A2  Size=0015DC  Align=00001  Fill=0000
+    CODE0             Offs=0007A2  Size=00077C  Align=00001  Fill=0000
 stage2_data.o:
     CODE1             Offs=000000  Size=000180  Align=00001  Fill=0000
 stage3_data.o:
@@ -28,7 +28,7 @@ CHR_ROM               000000  00BFFF  00C000  00001
 HEADER                000000  00000F  000010  00001
 ZEROPAGE              000000  0000EB  0000EC  00001
 BSS                   000300  000347  000048  00001
-CODE0                 008000  009D7D  001D7E  00001
+CODE0                 008000  008F1D  000F1E  00001
 CODE2                 008000  0085A7  0005A8  00001
 CODE1                 00A000  00A17F  000180  00001
 CODE3                 00A000  00A257  000258  00001
@@ -43,10 +43,10 @@ Exports list by name:
 boss1_attribs_sequence_hi_table 0089D8 RLA    boss1_attribs_sequence_lo_table 0089D9 RLA    
 boss1_metatiles_bottom_table 008824 RLA    boss1_metatiles_top_table 0087A2 RLA    
 boss1_sequence_hi_table   0089D6 RLA    boss1_sequence_lo_table   0089D7 RLA    
-stage1_attribs_sequence_hi_table 009D16 RLA    stage1_attribs_sequence_lo_table 009D3A RLA    
+stage1_attribs_sequence_hi_table 008EC6 RLA    stage1_attribs_sequence_lo_table 008EE2 RLA    
 stage1_metatiles_bottom_table 008A7C RLA    stage1_metatiles_top_table 0089FA RLA    
-stage1_palette_table      009D5E RLA    stage1_sequence_hi_table  009CCE RLA    
-stage1_sequence_lo_table  009CF2 RLA    stage2_attribs_sequence_hi_table 00A156 RLA    
+stage1_palette_table      008EFE RLA    stage1_sequence_hi_table  008E8E RLA    
+stage1_sequence_lo_table  008EAA RLA    stage2_attribs_sequence_hi_table 00A156 RLA    
 stage2_attribs_sequence_lo_table 00A15B RLA    stage2_metatiles_bottom_table 00A00E RLA    
 stage2_metatiles_top_table 00A000 RLA    stage2_palette_table      00A160 RLA    
 stage2_sequence_hi_table  00A14C RLA    stage2_sequence_lo_table  00A151 RLA    
@@ -69,9 +69,9 @@ stage3_palette_table      008588 RLA    boss1_metatiles_top_table 0087A2 RLA
 boss1_metatiles_bottom_table 008824 RLA    boss1_sequence_hi_table   0089D6 RLA    
 boss1_sequence_lo_table   0089D7 RLA    boss1_attribs_sequence_hi_table 0089D8 RLA    
 boss1_attribs_sequence_lo_table 0089D9 RLA    stage1_metatiles_top_table 0089FA RLA    
-stage1_metatiles_bottom_table 008A7C RLA    stage1_sequence_hi_table  009CCE RLA    
-stage1_sequence_lo_table  009CF2 RLA    stage1_attribs_sequence_hi_table 009D16 RLA    
-stage1_attribs_sequence_lo_table 009D3A RLA    stage1_palette_table      009D5E RLA    
+stage1_metatiles_bottom_table 008A7C RLA    stage1_sequence_hi_table  008E8E RLA    
+stage1_sequence_lo_table  008EAA RLA    stage1_attribs_sequence_hi_table 008EC6 RLA    
+stage1_attribs_sequence_lo_table 008EE2 RLA    stage1_palette_table      008EFE RLA    
 stage2_metatiles_top_table 00A000 RLA    title_metatiles_top_table 00A000 RLA    
 stage2_metatiles_bottom_table 00A00E RLA    title_metatiles_bottom_table 00A082 RLA    
 stage2_sequence_hi_table  00A14C RLA    stage2_sequence_lo_table  00A151 RLA    
