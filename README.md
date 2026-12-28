@@ -8,7 +8,7 @@ Nintendo Entertainment System indie game.
 
 # Development screenshots
 
-![screenshot 1](./readme_files/screenshots/screenshot.png)
+![screenshot 1](./readme_files/screenshots/screenshot1.png)
 ![screenshot 2](./readme_files/screenshots/screenshot2.png)
 ![screenshot 3](./readme_files/screenshots/screenshot3.png)
 ![screenshot 4](./readme_files/screenshots/screenshot4.png)
@@ -47,21 +47,31 @@ Currently unused
 # CHR bank info
 
 ## gfx_other.chr
-CHR banks 0,2,4,5,6,7
+CHR banks 0,2,4,5,6,7\
 ![beach background assets](gfx_beach.bmp)
 ![beach sprite assets](gfx_beach_spr.bmp)
 
 ## gfx_beach.chr
-CHR banks 8,10,12,13,14,15
+CHR banks 8,10,12,13,14,15\
+![beach background assets](gfx_beach.bmp)
+![beach sprite assets](gfx_beach_spr.bmp)
 
 ## gfx_station.chr
-CHR banks 16,18,20,21,22,23
+CHR banks 16,18,20,21,22,23\
+![beach background assets](gfx_beach.bmp)
+![beach sprite assets](gfx_beach_spr.bmp)
 
 ## gfx_lev3.chr
-CHR banks 24,26,28,29,30,31
+CHR banks 24,26,28,29,30,31\
+![beach background assets](gfx_beach.bmp)
+![beach sprite assets](gfx_beach_spr.bmp)
 
 ## gfx_title.chr
-CHR banks 32,34,36,37,38,39
+CHR banks 32,34,36,37,38,39\
+![beach background assets](gfx_beach.bmp)
+![beach sprite assets](gfx_beach_spr.bmp)
 
 ## gfx_boss1.chr
-CHR banks 40,42,44,45,46,47
+CHR banks 40,42,44,45,46,47\
+![beach background assets](gfx_beach.bmp)
+![beach sprite assets](gfx_beach_spr.bmp)
