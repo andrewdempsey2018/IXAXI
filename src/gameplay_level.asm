@@ -12,7 +12,7 @@
 ; set enemy_spawn_wait to the time desired to wait for next spawn
 ; --------------------------------------------------
   lda timer
-  and #%00011111
+  and #%00011111  ; multiple of 32
   bne skip_spawn_wait_decrement
   dec enemy_spawn_wait
 skip_spawn_wait_decrement:
@@ -52,7 +52,7 @@ dont_spawn:
   and #BTN_B
   beq dont_shoot_single
   lda timer
-  and #%00000111
+  and #%00000111 ; multiple of 8
   bne dont_shoot_single
 
   jsr ShootPlayerBullets
@@ -62,7 +62,7 @@ dont_shoot_single:
   and #BTN_A
   beq dont_shoot_spread
   lda timer
-  and #%00001111
+  and #%00001111 ; multiple of 16
   bne dont_shoot_spread
 
   jsr ShootPlayerBulletsSpread

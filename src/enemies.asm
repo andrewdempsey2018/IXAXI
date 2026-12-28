@@ -143,7 +143,7 @@ enemy_on_screen:
 ; data tables
 ; --------------------------------------------------
   lda timer
-  and #%00001111
+  and #%00001111 ; multiple of 16
   bne dont_need_new_data
   inc enemy_path_index,x
   lda #ENEMY_CAN_SHOOT
@@ -274,7 +274,7 @@ enemy_hit:
 enemy_exploding:
 ; Advance explosion animation every 4 frames
   lda timer
-  and #%00000011
+  and #%00000011 ; multiple of 4
   bne draw_explosion_frame
 
   inc enemy_frame_number,x
@@ -304,7 +304,7 @@ draw_explosion_frame:
 enemy_type_animated:
 ; Advance animation every 8 frames
   lda timer
-  and #%00000111
+  and #%00000111 ; multiple of 8
   bne draw_animation_frame
 
   inc enemy_frame_number,x

@@ -116,7 +116,7 @@ done:
 ; Draw flame at rear of player ship
 ; --------------------------------------------------
   lda timer
-  and #%00000001
+  and #%00000001 ; multiple of 2
   bne dont_draw_flame
 
   inc player_flame_frame
