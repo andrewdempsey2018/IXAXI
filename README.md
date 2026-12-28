@@ -8,12 +8,60 @@ Nintendo Entertainment System indie game.
 
 # Development screenshots
 
-![screenshot 1](./screenshots/image.png)
-![screenshot 2](./screenshots/image2.png)
-![screenshot 3](./screenshots/image3.png)
-![screenshot 4](./screenshots/image4.png)
-![screenshot 5](./screenshots/image5.png)
-![screenshot 6](./screenshots/image6.png)
-![screenshot 7](./screenshots/image7.png)
-![screenshot 8](./screenshots/image8.png)
-![screenshot 9](./screenshots/image9.png)
+![screenshot 1](./readme_files/screenshots/screenshot.png)
+![screenshot 2](./readme_files/screenshots/screenshot2.png)
+![screenshot 3](./readme_files/screenshots/screenshot3.png)
+![screenshot 4](./readme_files/screenshots/screenshot4.png)
+![screenshot 5](./readme_files/screenshots/screenshot5.png)
+![screenshot 6](./readme_files/screenshots/screenshot6.png)
+![screenshot 7](./readme_files/screenshots/screenshot7.png)
+![screenshot 8](./readme_files/screenshots/screenshot8.png)
+![screenshot 9](./readme_files/screenshots/screenshot9.png)
+
+# PRG ROM Bank layout
+
+## FIXED_CODE0
+asdf
+
+## FIXED_CODE1
+asdf
+
+## CODE0
+asdf
+
+## CODE1
+asdf
+
+## CODE2
+asdf
+
+## CODE3
+asdf
+
+## CODE4
+Currently unused
+
+## CODE5
+Currently unused
+
+# CHR bank info
+
+## gfx_other.chr
+CHR banks 0,2,4,5,6,7
+![beach background assets](gfx_beach.bmp)
+![beach sprite assets](gfx_beach_spr.bmp)
+
+## gfx_beach.chr
+CHR banks 8,10,12,13,14,15
+
+## gfx_station.chr
+CHR banks 16,18,20,21,22,23
+
+## gfx_lev3.chr
+CHR banks 24,26,28,29,30,31
+
+## gfx_title.chr
+CHR banks 32,34,36,37,38,39
+
+## gfx_boss1.chr
+CHR banks 40,42,44,45,46,47
