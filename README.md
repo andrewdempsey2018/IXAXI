@@ -1,6 +1,8 @@
 # IXAXI
 
-Nintendo Entertainment System indie game.
+Nintendo Entertainment System indie game.\
+
+Uses MMC3 mapper.
 
 # A note on AI
 
@@ -19,6 +21,8 @@ Nintendo Entertainment System indie game.
 ![screenshot 9](./readme_files/screenshots/screenshot9.png)
 
 # PRG ROM Bank layout
+
+Currently using 8 banks of 8kb each. Two fixed banks and 6 swappable.
 
 ## FIXED_CODE0
 asdf
@@ -44,7 +48,9 @@ Currently unused
 ## CODE5
 Currently unused
 
-# CHR bank info
+# CHR bank info\
+
+Currently using 6 8kb chr banks.
 
 ## gfx_other.chr
 CHR banks 0,2,4,5,6,7\
