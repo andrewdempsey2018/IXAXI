@@ -72,12 +72,10 @@ enemy_spawn_wait: .res 1
 enemy_spawn_script: .res 1
 enemy_frame_to_draw: .res 1
 
-.segment "BSS"
-
 .segment "RODATA"
 .include "../data/enemy_data.asm"
 
-.segment "CODE0"
+.segment "FIXED_CODE0"
 
 .proc ProcessEnemeies
   SAVE_REGISTERS

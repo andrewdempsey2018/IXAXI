@@ -415,9 +415,5 @@ sleep:
   .incbin "../chr/gfx_title.chr" ; CHR banks 32,34,36,37,38,39
   .incbin "../chr/gfx_boss1.chr" ; CHR banks 40,42,44,45,46,47
 
-;.segment "CODE0"
-;.segment "CODE1"
-;.segment "CODE2"
-;.segment "CODE3"
-.segment "CODE4"
-.segment "CODE5"
+.segment "CODE4" ; currently unused
+.segment "CODE5" ; currently unused

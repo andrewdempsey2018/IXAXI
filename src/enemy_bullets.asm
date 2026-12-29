@@ -65,7 +65,7 @@ enemy_bullet_x_vel_table:
 enemy_bullet_y_vel_table:
   .byte $FF,$02,$02,$03,$04
 
-.segment "CODE0"
+.segment "FIXED_CODE0"
 
 .proc ProcessEnemyBullets
   SAVE_REGISTERS

@@ -24,8 +24,11 @@ Uses MMC3 mapper.
 
 Currently using 8 banks of 8kb each. Two fixed banks and 6 swappable.
 
+This game assumes we always set MMC3 PRG mode to 0 and MMC3 CHR inversion to 0 when selecting MMC3 banks.
+
 ## FIXED_CODE0
-Scrolling code
+* Scrolling code
+* Shared enemy code
 
 ## FIXED_CODE1
 * VECTORS
@@ -39,26 +42,33 @@ Scrolling code
 * RODATA: Contains some common data tables under "RODATA"
 * Player bullet code
 * Player ship animation code and controls
+* Title screen specific code
 * (TO BE CHANGED) currently contains enemy data for level 1
 * (TO BE CHANGED) currently contains code for enemy bullets
 
 
 ## CODE0
-asdf
+Rom start $8000 select with #%00000110 PRG ROM bank #0
+Level 1 code
 
 ## CODE1
-asdf
+Rom start $A000 select with #%00000111 PRG ROM bank #1
+Level 2 code
 
 ## CODE2
-asdf
+Rom start $8000 select with #%00000110 PRG ROM bank #2
+Level 3 code
 
 ## CODE3
-asdf
+Rom start $A000 select with #%00000111 PRG ROM bank #3
+Level 4 code
 
 ## CODE4
+Rom start $8000 select with #%00000110 PRG ROM bank #4
 Currently unused
 
 ## CODE5
+Rom start $A000 select with #%00000111 PRG ROM bank #5
 Currently unused
 
 # CHR bank info
@@ -67,30 +77,30 @@ Currently using 6 8kb chr banks.
 
 ## gfx_other.chr
 CHR banks 0,2,4,5,6,7\
-![beach background assets](gfx_beach.bmp)
-![beach sprite assets](gfx_beach_spr.bmp)
+![beach background assets](./readme_files/gfx_beach.bmp)
+![beach sprite assets](./readme_files/gfx_beach_spr.bmp)
 
 ## gfx_beach.chr
 CHR banks 8,10,12,13,14,15\
-![beach background assets](gfx_beach.bmp)
-![beach sprite assets](gfx_beach_spr.bmp)
+![beach background assets](./readme_files/gfx_beach.bmp)
+![beach sprite assets](./readme_files/gfx_beach_spr.bmp)
 
 ## gfx_station.chr
 CHR banks 16,18,20,21,22,23\
-![beach background assets](gfx_beach.bmp)
-![beach sprite assets](gfx_beach_spr.bmp)
+![beach background assets](./readme_files/gfx_beach.bmp)
+![beach sprite assets](./readme_files/gfx_beach_spr.bmp)
 
 ## gfx_lev3.chr
 CHR banks 24,26,28,29,30,31\
-![beach background assets](gfx_beach.bmp)
-![beach sprite assets](gfx_beach_spr.bmp)
+![beach background assets](./readme_files/gfx_beach.bmp)
+![beach sprite assets](./readme_files/gfx_beach_spr.bmp)
 
 ## gfx_title.chr
 CHR banks 32,34,36,37,38,39\
-![beach background assets](gfx_beach.bmp)
-![beach sprite assets](gfx_beach_spr.bmp)
+![beach background assets](./readme_files/gfx_beach.bmp)
+![beach sprite assets](./readme_files/gfx_beach_spr.bmp)
 
 ## gfx_boss1.chr
 CHR banks 40,42,44,45,46,47\
-![beach background assets](gfx_beach.bmp)
-![beach sprite assets](gfx_beach_spr.bmp)
+![beach background assets](./readme_files/gfx_beach.bmp)
+![beach sprite assets](./readme_files/gfx_beach_spr.bmp)
