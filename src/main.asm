@@ -1,14 +1,3 @@
-; --------------------------------------------------
-; Constants
-; --------------------------------------------------
-
-TITLE_SCREEN_SCENE = 0
-LEVEL_1_SCENE = 1
-LEVEL_1_BOSS_SCENE = 2
-LEVEL_2_SCENE = 3
-LEVEL_3_SCENE = 4
-STATIC_SCREEN_SCENE = 5
-
 .segment "ZEROPAGE"
 timer: .res 1
 sleeping: .res 1

@@ -614,7 +614,7 @@ done:
 
 ; --------------------------------------------------
 ; select the next index into each of the tables that
-; contain enemy type, x and y positions etc.
+; contain enemy type x and y positions etc.
 ; --------------------------------------------------
   inc enemy_spawn_index
   lda enemy_spawn_index

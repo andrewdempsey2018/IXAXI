@@ -216,7 +216,7 @@ load_level1_boss_palette:
   cpx #$20
   bne load_level1_boss_palette
 
-; CHR rom switch boos1 = CHR banks 40,42,44,45,46,47
+; CHR rom switch boss1 CHR banks 40,42,44,45,46,47
   lda #%00000000
   sta MMC3_BANK_SELECT
   lda #40

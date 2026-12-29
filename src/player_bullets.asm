@@ -9,7 +9,7 @@ BULLET_1_WIDTH = 8
 BULLET_1_HEIGHT = 8
 
 ; --------------------------------------------------
-; Player bullet flags.
+; Player bullet flags
 ; --------------------------------------------------
 PLAYER_BULLET_DEAD = %00000000
 PLAYER_BULLET_ALIVE = %10000000

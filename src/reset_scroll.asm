@@ -16,7 +16,7 @@
 .segment "FIXED_CODE0"
 
 ; --------------------------------------------------
-; Data
+; Data table definitions
 ; --------------------------------------------------
 scroll_speeds_table:
   .byte $FF,$01,$02

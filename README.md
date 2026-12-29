@@ -61,7 +61,7 @@ Currently unused
 ## CODE5
 Currently unused
 
-# CHR bank info\
+# CHR bank info
 
 Currently using 6 8kb chr banks.
 
