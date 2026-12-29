@@ -432,4 +432,3 @@ sleep:
 ;.segment "CODE3"
 .segment "CODE4"
 .segment "CODE5"
-.segment "FIXED_CODE0"

@@ -17,7 +17,7 @@ player_bottom_right:
 player_flame_frames_data:
   .byte $00, $08, $00, $09, $00, $0A
 
-.segment "FIXED_CODE0"
+.segment "FIXED_CODE1"
 
 ; --------------------------------------------------
 ; Hold up, down, left, right to move player ship

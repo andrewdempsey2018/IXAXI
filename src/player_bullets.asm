@@ -56,7 +56,7 @@ player_bullet_spawn_number: .res 1
 .segment "RODATA"
 ;.include "../data/player_bullet_data.asm"
 
-.segment "CODE0"
+.segment "FIXED_CODE1"
 
 .proc ProcessPlayerBullets
   SAVE_REGISTERS

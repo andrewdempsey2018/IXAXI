@@ -27,3 +27,23 @@ MMC3_IRQ_ENABLE = $E001
 NAMETABLE_MIRRORING = $A000
 MMC3_BANK_SELECT = $8000
 MMC3_BANK_DATA = $8001
+
+; --------------------------------------------------
+; Scrolling
+; --------------------------------------------------
+SCROLL_SPEED_1 = 1
+SCROLL_SPEED_2 = 2
+
+; --------------------------------------------------
+; Controllers
+; --------------------------------------------------
+CONTROLLER1 = $4016
+CONTROLLER2 = $4017
+BTN_RIGHT = %00000001
+BTN_LEFT = %00000010
+BTN_DOWN = %00000100
+BTN_UP = %00001000
+BTN_START = %00010000
+BTN_SELECT = %00100000
+BTN_B = %01000000
+BTN_A = %10000000

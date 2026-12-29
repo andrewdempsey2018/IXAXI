@@ -25,10 +25,23 @@ Uses MMC3 mapper.
 Currently using 8 banks of 8kb each. Two fixed banks and 6 swappable.
 
 ## FIXED_CODE0
-asdf
+Scrolling code
 
 ## FIXED_CODE1
-asdf
+* VECTORS
+* IRQ
+* NMI
+* Reset
+* Constants
+* Main procedure
+* Controller input handling
+* Code to load levels
+* RODATA: Contains some common data tables under "RODATA"
+* Player bullet code
+* Player ship animation code and controls
+* (TO BE CHANGED) currently contains enemy data for level 1
+* (TO BE CHANGED) currently contains code for enemy bullets
+
 
 ## CODE0
 asdf
