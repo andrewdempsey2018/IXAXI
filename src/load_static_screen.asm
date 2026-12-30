@@ -11,13 +11,6 @@
 ;
 ; --------------------------------------------------
 
-srow_address_hi_table:
-  .byte $20,$20,$20,$20,$20,$20,$20,$20,$21,$21,$21,$21,$21,$21,$21,$21,$22,$22,$22,$22,$22,$22,$22,$22,$23,$23,$23,$23,$23,$23
-srow_address_lo_table:
-  .byte $00,$20,$40,$60,$80,$A0,$C0,$E0,$00,$20,$40,$60,$80,$A0,$C0,$E0,$00,$20,$40,$60,$80,$A0,$C0,$E0,$00,$20,$40,$60,$80,$A0
-sattribs_address_lo_table:
-  .byte $C0,$FF,$FF,$FF,$C8,$FF,$FF,$FF,$D0,$FF,$FF,$FF,$D8,$FF,$FF,$FF,$E0,$FF,$FF,$FF,$E8,$FF,$FF,$FF,$F0,$FF,$FF,$FF,$F8,$FF
-
 .segment "FIXED_CODE1"
 
 .import title_metatiles_top_table
@@ -182,9 +175,9 @@ prepare_for_rendering:
   ldx row_number
 
   lda PPUSTATUS
-  lda srow_address_hi_table,x
+  lda row_address_hi_table,x
   sta PPUADDR
-  lda srow_address_lo_table,x
+  lda row_address_lo_table,x
   sta PPUADDR
 
 
@@ -256,7 +249,7 @@ bne draw_metatiles
   lda PPUSTATUS
   lda #$23
   sta PPUADDR
-  lda sattribs_address_lo_table,x
+  lda attribs_address_lo_table,x
   sta PPUADDR
 
 draw_attributes_loop:

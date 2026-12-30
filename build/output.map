@@ -6,7 +6,7 @@ main.o:
     ZEROPAGE          Offs=000000  Size=0000EC  Align=00001  Fill=0000
     FIXED_CODE1       Offs=000000  Size=00089D  Align=00001  Fill=0000
     HEADER            Offs=000000  Size=000010  Align=00001  Fill=0000
-    FIXED_CODE0       Offs=000000  Size=00057A  Align=00001  Fill=0000
+    FIXED_CODE0       Offs=000000  Size=000520  Align=00001  Fill=0000
     CODE0             Offs=000000  Size=0001C1  Align=00001  Fill=0000
     VECTORS           Offs=000000  Size=000006  Align=00001  Fill=0000
     CHR_ROM           Offs=000000  Size=00C000  Align=00001  Fill=0000
@@ -32,7 +32,7 @@ CODE0                 008000  00893C  00093D  00001
 CODE2                 008000  0085A7  0005A8  00001
 CODE1                 00A000  00A17F  000180  00001
 CODE3                 00A000  00A257  000258  00001
-FIXED_CODE0           00C000  00C579  00057A  00001
+FIXED_CODE0           00C000  00C51F  000520  00001
 FIXED_CODE1           00E000  00E89C  00089D  00001
 RODATA                00E900  00FC5A  00135B  00001
 VECTORS               00FFFA  00FFFF  000006  00001
@@ -139,17 +139,17 @@ stage3_sequence_hi_table (stage3_data.o):
 stage3_sequence_lo_table (stage3_data.o):
     main.o                    src/load_gameplay_level.asm:39
 title_attribs_sequence_hi_table (title_data.o):
-    main.o                    src/load_static_screen.asm:27
+    main.o                    src/load_static_screen.asm:20
 title_attribs_sequence_lo_table (title_data.o):
-    main.o                    src/load_static_screen.asm:28
+    main.o                    src/load_static_screen.asm:21
 title_metatiles_bottom_table (title_data.o):
-    main.o                    src/load_static_screen.asm:24
+    main.o                    src/load_static_screen.asm:17
 title_metatiles_top_table (title_data.o):
-    main.o                    src/load_static_screen.asm:23
+    main.o                    src/load_static_screen.asm:16
 title_palette_table (title_data.o):
-    main.o                    src/load_static_screen.asm:29
+    main.o                    src/load_static_screen.asm:22
 title_sequence_hi_table (title_data.o):
-    main.o                    src/load_static_screen.asm:25
+    main.o                    src/load_static_screen.asm:18
 title_sequence_lo_table (title_data.o):
-    main.o                    src/load_static_screen.asm:26
+    main.o                    src/load_static_screen.asm:19
 
