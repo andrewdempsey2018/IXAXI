@@ -67,7 +67,7 @@ Rom start $8000 select with #%00000110 PRG ROM bank #4\
 Currently unused
 
 ## CODE5
-Rom start $A000 select with #%00000111 PRG ROM bank #5.
+Rom start $A000 select with #%00000111 PRG ROM bank #5\
 Currently unused
 
 # CHR bank info
