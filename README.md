@@ -43,25 +43,24 @@ This game assumes we always set MMC3 PRG mode to 0 and MMC3 CHR inversion to 0 w
 * Player bullet code
 * Player ship animation code and controls
 * Title screen specific code
-* (TO BE CHANGED) currently contains enemy data for level 1
-* (TO BE CHANGED) currently contains code for enemy bullets
+* Shared enemy code
 
 
 ## CODE0
 Rom start $8000 select with #%00000110 PRG ROM bank #0
-Level 1 code
+Level 1 specific code, data specific to level 1
 
 ## CODE1
 Rom start $A000 select with #%00000111 PRG ROM bank #1
-Level 2 code
+Level 2 specific code, data specific to level 2
 
 ## CODE2
 Rom start $8000 select with #%00000110 PRG ROM bank #2
-Level 3 code
+Level 3 specific code, data specific to level 3
 
 ## CODE3
 Rom start $A000 select with #%00000111 PRG ROM bank #3
-Level 4 code
+Level 4 specific code, data specific to level 4
 
 ## CODE4
 Rom start $8000 select with #%00000110 PRG ROM bank #4

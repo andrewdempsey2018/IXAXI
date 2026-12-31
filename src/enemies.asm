@@ -72,10 +72,24 @@ enemy_spawn_wait: .res 1
 enemy_spawn_script: .res 1
 enemy_frame_to_draw: .res 1
 
-.segment "RODATA"
-.include "../data/enemy_data.asm"
-
 .segment "FIXED_CODE0"
+
+.import spawn_enemy_wait_table
+.import spawn_enemy_qty_table
+.import spawn_enemy_path_table
+.import spawn_enemy_type_table
+.import spawn_enemy_health_table
+.import spawn_enemy_ypos_table
+.import spawn_enemy_xpos_table
+.import frames_hi_table
+.import frames_lo_table
+.import enemy_frames_offset_table
+.import enemy_path_data_y_hi_table
+.import enemy_path_data_y_lo_table
+.import enemy_path_data_x_hi_table
+.import enemy_path_data_x_lo_table
+.import enemy_path_data_action_hi_table
+.import enemy_path_data_action_lo_table
 
 .proc ProcessEnemeies
   SAVE_REGISTERS

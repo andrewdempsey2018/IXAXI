@@ -1,6 +1,7 @@
 .segment "CODE0"
 
 .include "stage1_boss.asm"
+.include "../data/stage1_enemy_data.asm"
 
 .export stage1_metatiles_top_table
 .export stage1_metatiles_bottom_table
@@ -9,6 +10,23 @@
 .export stage1_attribs_sequence_hi_table
 .export stage1_attribs_sequence_lo_table
 .export stage1_palette_table
+
+.export spawn_enemy_wait_table
+.export spawn_enemy_qty_table
+.export spawn_enemy_path_table
+.export spawn_enemy_type_table
+.export spawn_enemy_health_table
+.export spawn_enemy_ypos_table
+.export spawn_enemy_xpos_table
+.export frames_hi_table
+.export frames_lo_table
+.export enemy_frames_offset_table
+.export enemy_path_data_y_hi_table
+.export enemy_path_data_y_lo_table
+.export enemy_path_data_x_hi_table
+.export enemy_path_data_x_lo_table
+.export enemy_path_data_action_hi_table
+.export enemy_path_data_action_lo_table
 
 stage1_metatiles_top_table:
   .byte $00,$01

@@ -1,6 +1,6 @@
 .segment "CODE0"
 
-.proc gameplay_level1
+.proc gameplay_level
 ; --------------------------------------------------
 ; Does not need to save/restore registers.
 ; Spawing enemies

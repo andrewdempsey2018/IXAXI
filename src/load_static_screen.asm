@@ -275,7 +275,7 @@ draw_attributes_loop:
   cmp #8
   bne draw_attributes_loop
 
-; every frame in NMI adds an additional 32 on top of the
+; every frame in NMI offsets an additional 32 on top of the
 ; scroll_y value when writing to the y scroll register to
 ; hide the scroll seam under that status bar. When loading
 ; static levels, set scroll_y to 207 (239 minus 32) so that

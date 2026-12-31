@@ -300,7 +300,7 @@ main_loop:
 :
   ;jsr move_player
   ;jsr draw_player
-  jsr gameplay_level1
+  jsr gameplay_level
   jmp finished_updating_scene
 
 @level_1_boss_scene:
