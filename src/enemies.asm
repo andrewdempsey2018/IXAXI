@@ -91,6 +91,23 @@ enemy_frame_to_draw: .res 1
 .import enemy_path_data_action_hi_table
 .import enemy_path_data_action_lo_table
 
+.import stage2_spawn_enemy_wait_table
+.import stage2_spawn_enemy_qty_table
+.import stage2_spawn_enemy_path_table
+.import stage2_spawn_enemy_type_table
+.import stage2_spawn_enemy_health_table
+.import stage2_spawn_enemy_ypos_table
+.import stage2_spawn_enemy_xpos_table
+.import stage2_frames_hi_table
+.import stage2_frames_lo_table
+.import stage2_enemy_frames_offset_table
+.import stage2_enemy_path_data_y_hi_table
+.import stage2_enemy_path_data_y_lo_table
+.import stage2_enemy_path_data_x_hi_table
+.import stage2_enemy_path_data_x_lo_table
+.import stage2_enemy_path_data_action_hi_table
+.import stage2_enemy_path_data_action_lo_table
+
 .proc ProcessEnemeies
   SAVE_REGISTERS
 

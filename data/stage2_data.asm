@@ -1,5 +1,8 @@
 .segment "CODE1"
 
+;.include "stage2_boss.asm"
+.include "../data/stage2_enemy_data.asm"
+
 .export stage2_metatiles_top_table
 .export stage2_metatiles_bottom_table
 .export stage2_sequence_hi_table

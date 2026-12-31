@@ -298,8 +298,6 @@ main_loop:
   sta scene_number
   jsr load_gameplay_level
 :
-  ;jsr move_player
-  ;jsr draw_player
   jsr gameplay_level
   jmp finished_updating_scene
 
@@ -311,8 +309,7 @@ main_loop:
   sta scene_number
   jsr load_gameplay_level
 :
-  ;jsr move_player
-  ;jsr draw_player
+  jsr gameplay_level
   jmp finished_updating_scene
 
 @level_2_scene:
@@ -323,8 +320,7 @@ main_loop:
   sta scene_number
   jsr load_gameplay_level
 :
-  ;jsr move_player
-  ;jsr draw_player
+  jsr gameplay_level
   jmp finished_updating_scene
 
 @level_3_scene:

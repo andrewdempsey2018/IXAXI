@@ -7,13 +7,13 @@ main.o:
     FIXED_CODE1       Offs=000000  Size=00089D  Align=00001  Fill=0000
     HEADER            Offs=000000  Size=000010  Align=00001  Fill=0000
     FIXED_CODE0       Offs=000000  Size=000520  Align=00001  Fill=0000
-    CODE0             Offs=000000  Size=0001C1  Align=00001  Fill=0000
+    CODE0             Offs=000000  Size=0001C7  Align=00001  Fill=0000
     VECTORS           Offs=000000  Size=000006  Align=00001  Fill=0000
     CHR_ROM           Offs=000000  Size=00C000  Align=00001  Fill=0000
 stage1_data.o:
-    CODE0             Offs=0001C1  Size=00163C  Align=00001  Fill=0000
+    CODE0             Offs=0001C7  Size=00163C  Align=00001  Fill=0000
 stage2_data.o:
-    CODE1             Offs=000000  Size=000180  Align=00001  Fill=0000
+    CODE1             Offs=000000  Size=001040  Align=00001  Fill=0000
 stage3_data.o:
     CODE2             Offs=000000  Size=0005A8  Align=00001  Fill=0000
 title_data.o:
@@ -28,9 +28,9 @@ CHR_ROM               000000  00BFFF  00C000  00001
 HEADER                000000  00000F  000010  00001
 ZEROPAGE              000000  0000EB  0000EC  00001
 BSS                   000300  000347  000048  00001
-CODE0                 008000  0097FC  0017FD  00001
+CODE0                 008000  009802  001803  00001
 CODE2                 008000  0085A7  0005A8  00001
-CODE1                 00A000  00A17F  000180  00001
+CODE1                 00A000  00B03F  001040  00001
 CODE3                 00A000  00A257  000258  00001
 FIXED_CODE0           00C000  00C51F  000520  00001
 FIXED_CODE1           00E000  00E89C  00089D  00001
@@ -40,24 +40,24 @@ VECTORS               00FFFA  00FFFF  000006  00001
 
 Exports list by name:
 ---------------------
-boss1_attribs_sequence_hi_table 0083F7 RLA    boss1_attribs_sequence_lo_table 0083F8 RLA    
-boss1_metatiles_bottom_table 008243 RLA    boss1_metatiles_top_table 0081C1 RLA    
-boss1_sequence_hi_table   0083F5 RLA    boss1_sequence_lo_table   0083F6 RLA    
-enemy_frames_offset_table 0092CF RLA    enemy_path_data_action_hi_table 0092BE RLA    
-enemy_path_data_action_lo_table 0092AD RLA    enemy_path_data_x_hi_table 00927A RLA    
-enemy_path_data_x_lo_table 009269 RLA    enemy_path_data_y_hi_table 00929C RLA    
-enemy_path_data_y_lo_table 00928B RLA    frames_hi_table           0085F9 RLA    
-frames_lo_table           0085A1 RLA    spawn_enemy_health_table  008C11 RLA    
-spawn_enemy_path_table    008911 RLA    spawn_enemy_qty_table     008651 RLA    
-spawn_enemy_type_table    008811 RLA    spawn_enemy_wait_table    008731 RLA    
-spawn_enemy_xpos_table    008A11 RLA    spawn_enemy_ypos_table    008B11 RLA    
-stage1_attribs_sequence_hi_table 0097A5 RLA    stage1_attribs_sequence_lo_table 0097C1 RLA    
-stage1_metatiles_bottom_table 00935B RLA    stage1_metatiles_top_table 0092D9 RLA    
-stage1_palette_table      0097DD RLA    stage1_sequence_hi_table  00976D RLA    
-stage1_sequence_lo_table  009789 RLA    stage2_attribs_sequence_hi_table 00A156 RLA    
-stage2_attribs_sequence_lo_table 00A15B RLA    stage2_metatiles_bottom_table 00A00E RLA    
-stage2_metatiles_top_table 00A000 RLA    stage2_palette_table      00A160 RLA    
-stage2_sequence_hi_table  00A14C RLA    stage2_sequence_lo_table  00A151 RLA    
+boss1_attribs_sequence_hi_table 0083FD RLA    boss1_attribs_sequence_lo_table 0083FE RLA    
+boss1_metatiles_bottom_table 008249 RLA    boss1_metatiles_top_table 0081C7 RLA    
+boss1_sequence_hi_table   0083FB RLA    boss1_sequence_lo_table   0083FC RLA    
+enemy_frames_offset_table 0092D5 RLA    enemy_path_data_action_hi_table 0092C4 RLA    
+enemy_path_data_action_lo_table 0092B3 RLA    enemy_path_data_x_hi_table 009280 RLA    
+enemy_path_data_x_lo_table 00926F RLA    enemy_path_data_y_hi_table 0092A2 RLA    
+enemy_path_data_y_lo_table 009291 RLA    frames_hi_table           0085FF RLA    
+frames_lo_table           0085A7 RLA    spawn_enemy_health_table  008C17 RLA    
+spawn_enemy_path_table    008917 RLA    spawn_enemy_qty_table     008657 RLA    
+spawn_enemy_type_table    008817 RLA    spawn_enemy_wait_table    008737 RLA    
+spawn_enemy_xpos_table    008A17 RLA    spawn_enemy_ypos_table    008B17 RLA    
+stage1_attribs_sequence_hi_table 0097AB RLA    stage1_attribs_sequence_lo_table 0097C7 RLA    
+stage1_metatiles_bottom_table 009361 RLA    stage1_metatiles_top_table 0092DF RLA    
+stage1_palette_table      0097E3 RLA    stage1_sequence_hi_table  009773 RLA    
+stage1_sequence_lo_table  00978F RLA    stage2_attribs_sequence_hi_table 00B016 RLA    
+stage2_attribs_sequence_lo_table 00B01B RLA    stage2_metatiles_bottom_table 00AECE RLA    
+stage2_metatiles_top_table 00AEC0 RLA    stage2_palette_table      00B020 RLA    
+stage2_sequence_hi_table  00B00C RLA    stage2_sequence_lo_table  00B011 RLA    
 stage3_attribs_sequence_hi_table 008528 RLA    stage3_attribs_sequence_lo_table 008558 RLA    
 stage3_metatiles_bottom_table 008004 RLA    stage3_metatiles_top_table 008000 RLA    
 stage3_palette_table      008588 RLA    stage3_sequence_hi_table  0084C8 RLA    
@@ -71,30 +71,30 @@ title_sequence_hi_table   00A234 RLA    title_sequence_lo_table   00A235 RLA
 Exports list by value:
 ----------------------
 stage3_metatiles_top_table 008000 RLA    stage3_metatiles_bottom_table 008004 RLA    
-boss1_metatiles_top_table 0081C1 RLA    boss1_metatiles_bottom_table 008243 RLA    
-boss1_sequence_hi_table   0083F5 RLA    boss1_sequence_lo_table   0083F6 RLA    
-boss1_attribs_sequence_hi_table 0083F7 RLA    boss1_attribs_sequence_lo_table 0083F8 RLA    
+boss1_metatiles_top_table 0081C7 RLA    boss1_metatiles_bottom_table 008249 RLA    
+boss1_sequence_hi_table   0083FB RLA    boss1_sequence_lo_table   0083FC RLA    
+boss1_attribs_sequence_hi_table 0083FD RLA    boss1_attribs_sequence_lo_table 0083FE RLA    
 stage3_sequence_hi_table  0084C8 RLA    stage3_sequence_lo_table  0084F8 RLA    
 stage3_attribs_sequence_hi_table 008528 RLA    stage3_attribs_sequence_lo_table 008558 RLA    
-stage3_palette_table      008588 RLA    frames_lo_table           0085A1 RLA    
-frames_hi_table           0085F9 RLA    spawn_enemy_qty_table     008651 RLA    
-spawn_enemy_wait_table    008731 RLA    spawn_enemy_type_table    008811 RLA    
-spawn_enemy_path_table    008911 RLA    spawn_enemy_xpos_table    008A11 RLA    
-spawn_enemy_ypos_table    008B11 RLA    spawn_enemy_health_table  008C11 RLA    
-enemy_path_data_x_lo_table 009269 RLA    enemy_path_data_x_hi_table 00927A RLA    
-enemy_path_data_y_lo_table 00928B RLA    enemy_path_data_y_hi_table 00929C RLA    
-enemy_path_data_action_lo_table 0092AD RLA    enemy_path_data_action_hi_table 0092BE RLA    
-enemy_frames_offset_table 0092CF RLA    stage1_metatiles_top_table 0092D9 RLA    
-stage1_metatiles_bottom_table 00935B RLA    stage1_sequence_hi_table  00976D RLA    
-stage1_sequence_lo_table  009789 RLA    stage1_attribs_sequence_hi_table 0097A5 RLA    
-stage1_attribs_sequence_lo_table 0097C1 RLA    stage1_palette_table      0097DD RLA    
-title_metatiles_top_table 00A000 RLA    stage2_metatiles_top_table 00A000 RLA    
-stage2_metatiles_bottom_table 00A00E RLA    title_metatiles_bottom_table 00A082 RLA    
-stage2_sequence_hi_table  00A14C RLA    stage2_sequence_lo_table  00A151 RLA    
-stage2_attribs_sequence_hi_table 00A156 RLA    stage2_attribs_sequence_lo_table 00A15B RLA    
-stage2_palette_table      00A160 RLA    title_sequence_hi_table   00A234 RLA    
-title_sequence_lo_table   00A235 RLA    title_attribs_sequence_hi_table 00A236 RLA    
-title_attribs_sequence_lo_table 00A237 RLA    title_palette_table       00A238 RLA    
+stage3_palette_table      008588 RLA    frames_lo_table           0085A7 RLA    
+frames_hi_table           0085FF RLA    spawn_enemy_qty_table     008657 RLA    
+spawn_enemy_wait_table    008737 RLA    spawn_enemy_type_table    008817 RLA    
+spawn_enemy_path_table    008917 RLA    spawn_enemy_xpos_table    008A17 RLA    
+spawn_enemy_ypos_table    008B17 RLA    spawn_enemy_health_table  008C17 RLA    
+enemy_path_data_x_lo_table 00926F RLA    enemy_path_data_x_hi_table 009280 RLA    
+enemy_path_data_y_lo_table 009291 RLA    enemy_path_data_y_hi_table 0092A2 RLA    
+enemy_path_data_action_lo_table 0092B3 RLA    enemy_path_data_action_hi_table 0092C4 RLA    
+enemy_frames_offset_table 0092D5 RLA    stage1_metatiles_top_table 0092DF RLA    
+stage1_metatiles_bottom_table 009361 RLA    stage1_sequence_hi_table  009773 RLA    
+stage1_sequence_lo_table  00978F RLA    stage1_attribs_sequence_hi_table 0097AB RLA    
+stage1_attribs_sequence_lo_table 0097C7 RLA    stage1_palette_table      0097E3 RLA    
+title_metatiles_top_table 00A000 RLA    title_metatiles_bottom_table 00A082 RLA    
+title_sequence_hi_table   00A234 RLA    title_sequence_lo_table   00A235 RLA    
+title_attribs_sequence_hi_table 00A236 RLA    title_attribs_sequence_lo_table 00A237 RLA    
+title_palette_table       00A238 RLA    stage2_metatiles_top_table 00AEC0 RLA    
+stage2_metatiles_bottom_table 00AECE RLA    stage2_sequence_hi_table  00B00C RLA    
+stage2_sequence_lo_table  00B011 RLA    stage2_attribs_sequence_hi_table 00B016 RLA    
+stage2_attribs_sequence_lo_table 00B01B RLA    stage2_palette_table      00B020 RLA    
 
 
 
